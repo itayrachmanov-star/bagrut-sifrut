@@ -185,14 +185,6 @@ mark{background:color-mix(in srgb,var(--w) 30%,transparent);color:inherit;border
 .foot a{font-weight:700}
 .filter{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
 .filter button{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:700}
-.gate{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);display:grid;place-items:center;padding:16px}
-.gate form{background:var(--surface);border:2px solid var(--ink);border-radius:20px;padding:22px;width:min(420px,100%)}
-.gate h2{font-family:var(--display);font-size:44px;line-height:1}
-.gate label{display:block;font-weight:700;margin-top:12px}
-.gate input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);margin-top:4px}
-.gate .err{color:var(--bad);font-weight:700;min-height:1.4em;margin:8px 0 0}
-.hi{font-size:14px;color:var(--muted);margin:-6px 0 10px}
-.hi button{border:0;background:none;text-decoration:underline;color:var(--muted);padding:0;font-size:14px}
 .filter button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 
@@ -202,7 +194,6 @@ mark{background:color-mix(in srgb,var(--w) 30%,transparent);color:inherit;border
   <a href="#about">על האתר, המקורות ובדיקת העובדות</a> · עדכון אחרון: דצמבר 2026
 </footer>
 <div id="toast" class="toast" hidden></div>
-<div class="gate" id="gate" hidden><form id="gf" novalidate><h2>רגע לפני שמתחילים</h2><p class="muted">כתבו שם פרטי ושם משפחה. השם נשמר במכשיר שלכם, ונשלח גם ליוצר האתר כדי שיידע מי השתמש בו. לא נאסף שום מידע אחר.</p><label for="gfn">שם פרטי</label><input id="gfn" autocomplete="given-name" maxlength="40" required><label for="gln">שם משפחה</label><input id="gln" autocomplete="family-name" maxlength="40" required><p class="err" id="gerr"></p><button class="btn" style="width:100%;margin-top:6px" type="submit">כניסה לאתר</button></form></div>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s);
@@ -939,33 +930,10 @@ function renderAbout(){
   <li><b>ציטוטים</b> מהיצירות קצרים ומובאים לצורך לימוד. בצ׳אטים של "יום נפלא לדגי הבננה" ובגלויה של "חג מולד אחד" הניסוח שלנו, ולא ציטוט.</li></ul></div>
   <div class="card"><h3>תיקונים שנעשו</h3><div class="tablewrap"><table><tr><th>יצירה</th><th>התיקון</th></tr>${fixes.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join('')}</table></div></div>
   <div class="card"><h3>מצאתם טעות?</h3><p>כתבו למורה או למי ששיתף איתכם את האתר, וציינו את היצירה ואת המשפט. עדיף לבדוק מול הטקסט לפני הבגרות מאשר לשנן טעות.</p></div>
-  <div class="card"><h3>פרטיות</h3><p>השם הפרטי ושם המשפחה שכתבתם בכניסה נשלחים ליוצר האתר, יחד עם זמן הכניסה, כדי שיידע מי השתמש בו. ההתקדמות, הנקודות והטיוטות נשמרות רק בדפדפן שלכם, ואף אחד אחר לא רואה אותן.</p></div>
+  <div class="card"><h3>פרטיות</h3><p>ההתקדמות, הנקודות והטיוטות נשמרות רק בדפדפן שלכם במכשיר הזה. אף אחד אחר לא רואה אותן, והן לא עוברות למכשיר אחר.</p></div>
   <div class="card"><h3>מה יש באתר</h3><p>${N} יצירות, ${W.reduce((s,w)=>s+w.quiz.length,0)} שאלות בוחן עם הסבר, ${N} משחקים, ${TERMS.length} מושגים, ו-${LIGHT.length} רמזים בסבב הבזק. עדכון אחרון: דצמבר 2026.</p></div></div>`;
 }
-
-/* ================= NAME GATE ================= */
-const FORM='https://docs.google.com/forms/d/e/1FAIpQLScrLWuwZD49tkFY3ulAqJb81vKsnZUJ6IATec70DRWA-HIEfQ/formResponse';
-function logVisit(u){
-  try{if(sessionStorage.getItem('sifrut8:logged'))return;sessionStorage.setItem('sifrut8:logged','1')}catch(e){}
-  const b=new URLSearchParams({'entry.421275904':u.first,'entry.291209170':u.last});
-  fetch(FORM,{method:'POST',mode:'no-cors',body:b}).catch(()=>{});
-}
-function askName(){
-  const g=$('#gate'),f=$('#gf');g.hidden=false;const u=store.get('user',null);
-  if(u){$('#gfn').value=u.first;$('#gln').value=u.last}
-  setTimeout(()=>$('#gfn').focus(),50);
-  f.onsubmit=e=>{e.preventDefault();
-    const first=$('#gfn').value.trim(),last=$('#gln').value.trim();
-    if(first.length<2||last.length<2){$('#gerr').textContent='צריך למלא שם פרטי ושם משפחה.';return}
-    const nu={first,last};store.set('user',nu);
-    try{sessionStorage.removeItem('sifrut8:logged')}catch(e){}
-    logVisit(nu);g.hidden=true;route();};
-}
-const USER=()=>store.get('user',null);
-const _top=topbar;
-topbar=function(){const u=USER();return _top()+(u?`<p class="hi">שלום ${esc(u.first)} · <button type="button" onclick="window.__askName()">לא אתם? החליפו שם</button></p>`:'')};
-window.__askName=askName;
-if(USER()){logVisit(USER());route()}else{route();askName()}
+route();
 }
 </script>
 </body>
