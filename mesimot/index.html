@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ספרות: תשע משימות לבגרות</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="אתר תרגול לבגרות בספרות עם תשע יצירות: שירים, סיפורים והמחזה אנטיגונה. לכל יצירה יש סיכום ממוקד, משחק, בוחן אמריקאי ושאלה בסגנון בגרות עם נקודות לתשובה. יש גם מבחן ניסיון, סבב בזק ומילון מושגים בכרטיסיות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Frank+Ruhl+Libre:wght@400;700&family=Karantina:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#ECEEF3; --surface:#FFFFFF; --ink:#161827; --muted:#5A5F74; --line:#D3D7E2; --soft:#F5F6F9;
+  --good:#1E8E4E; --bad:#C2372F;
+  --display:"Karantina","Assistant",system-ui,sans-serif;
+  --body:"Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --poem:"Frank Ruhl Libre","David","Times New Roman",serif;
+  --w:#2B2D42; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11131B; --surface:#1B1E29; --ink:#ECEEF6; --muted:#A0A5B8; --line:#2E3243; --soft:#232736;
+  --good:#3FC57A; --bad:#F06A60; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#11131B; --surface:#1B1E29; --ink:#ECEEF6; --muted:#A0A5B8; --line:#2E3243; --soft:#232736;
+  --good:#3FC57A; --bad:#F06A60; color-scheme:dark }
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:clip}
+#app{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+h1,h2,h3{text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--w);outline-offset:2px}
+a{color:inherit}
+.muted{color:var(--muted)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.brand{font-family:var(--display);font-size:clamp(24px,7vw,30px);white-space:nowrap;font-weight:700;letter-spacing:.5px;text-decoration:none}
+.xp{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;font-weight:800;font-variant-numeric:tabular-nums}
+.xp b{background:var(--ink);color:var(--bg);border-radius:999px;padding:0 9px;font-size:14px}
+.hero{padding:10px 0 20px}
+.hero h1{font-family:var(--display);font-size:clamp(46px,11vw,92px);line-height:.9;font-weight:700}
+.hero h1 span{display:inline-block;background:var(--ink);color:var(--bg);padding:0 .15em;transform:rotate(-1.5deg)}
+.hero p{max-width:60ch;font-size:18px;margin:12px 0 0}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.trust span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{position:relative;text-align:right;border:0;border-radius:16px;padding:16px 16px 14px;background:var(--w);color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .15s}
+.tile:hover{transform:translateY(-3px) rotate(-.4deg)}
+.tile .kind{font-size:13px;font-weight:800;opacity:.85}
+.tile h3{font-family:var(--display);font-size:38px;line-height:.95;font-weight:700;margin:6px 0 2px}
+.tile .by{font-size:14px;opacity:.9}
+.tile .game{font-size:14px;font-weight:600;background:rgba(0,0,0,.22);border-radius:8px;padding:3px 8px;align-self:flex-start;margin-top:10px}
+.tile .stat{position:absolute;top:12px;left:12px;display:flex;gap:4px}
+.tile .new{position:absolute;bottom:12px;left:12px;background:#fff;color:var(--w);font-size:12px;font-weight:800;border-radius:999px;padding:0 8px}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.85)}
+.dot.on{background:#fff}
+.bigbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.bigbtn{border:2px solid var(--ink);background:var(--surface);border-radius:16px;padding:16px;text-align:right}
+.bigbtn h3{font-family:var(--display);font-size:32px;font-weight:700;line-height:1}
+.bigbtn p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.sectiontitle{font-family:var(--display);font-size:30px;font-weight:700;margin:26px 0 10px}
+.whead{background:var(--w);color:#fff;border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.whead .back{background:rgba(0,0,0,.2);border:0;border-radius:999px;padding:6px 14px;color:#fff;font-weight:600;font-size:14px;min-height:36px}
+.whead h1{font-family:var(--display);font-size:clamp(50px,12vw,88px);line-height:.9;font-weight:700;margin-top:10px}
+.whead .meta{opacity:.92;font-size:15px}
+.whead .tl{margin-top:12px;background:rgba(0,0,0,.18);border-radius:12px;padding:10px 14px;max-width:70ch}
+.whead .tl b{display:block;font-size:13px;opacity:.85}
+.tabs{display:flex;gap:6px;margin:14px 0;overflow-x:auto;padding-bottom:2px}
+.tab{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:800;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--w);border-color:var(--w);color:#fff}
+.panel{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-inline-start:22px}
+.card li{margin:3px 0}
+.chip{display:inline-block;font-size:13px;font-weight:800;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--w) 16%,var(--surface));color:var(--ink);border:1px solid color-mix(in srgb,var(--w) 40%,var(--line))}
+.chip.real{background:color-mix(in srgb,var(--good) 18%,var(--surface));border-color:var(--good)}
+.must{border:2px solid var(--w)}
+.must ol{counter-reset:m;list-style:none;padding:0}
+.must li{counter-increment:m;display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;margin:8px 0}
+.must li::before{content:counter(m);background:var(--w);color:#fff;font-weight:800;border-radius:8px;text-align:center;font-family:var(--display);font-size:20px;line-height:28px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:right;vertical-align:top}
+th{background:var(--soft)}
+.poem{font-family:var(--poem);font-size:20px;line-height:2;background:var(--soft);border-radius:12px;padding:12px 14px}
+.poem .row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:baseline}
+.poem .sep{color:var(--muted)}
+.poem .first{font-weight:700;color:var(--w);font-size:1.15em}
+@media (max-width:560px){.poem .row{grid-template-columns:1fr}.poem .sep{display:none}.poem .row>span:nth-child(3){padding-inline-start:1.2em}}
+mark{background:color-mix(in srgb,var(--w) 30%,transparent);color:inherit;border-radius:4px;padding:0 2px;box-shadow:0 0 0 2px var(--w)}
+.gloss{border-bottom:2px dotted var(--w);cursor:help}
+.note{font-size:14px;color:var(--muted);border-inline-start:3px solid var(--line);padding-inline-start:10px}
+.flag{background:color-mix(in srgb,#E0A100 14%,var(--surface));border:1px solid color-mix(in srgb,#E0A100 45%,var(--line))}
+.q{font-size:19px;font-weight:800;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;text-align:right;font-weight:600;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--w)}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.opt:disabled{cursor:default}
+.expl{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:16px}
+.expl b.g{color:var(--good)} .expl b.r{color:var(--bad)}
+.btn{border:0;background:var(--w);color:#fff;font-weight:800;border-radius:12px;padding:10px 18px;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.prog{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;background:var(--w);transition:width .3s}
+.score{font-family:var(--display);font-size:64px;font-weight:700;line-height:1;color:var(--w)}
+.shake{animation:sh .45s}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.pop{animation:pp .35s}
+@keyframes pp{50%{transform:scale(1.06)}}
+.meter{height:22px;border-radius:99px;background:var(--soft);border:2px solid var(--line);overflow:hidden;position:relative}
+.meter i{position:absolute;top:0;bottom:0;right:0;background:var(--w);width:0;transition:width .5s}
+.meter span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:13px}
+.soul{font-family:var(--display);font-size:40px;text-align:center;line-height:1}
+.acro{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;direction:rtl}
+.acro button{width:56px;height:64px;border-radius:12px;border:2px dashed var(--w);background:var(--surface);font-family:var(--poem);font-size:34px;font-weight:700}
+.acro button.on{background:var(--w);color:#fff;border-style:solid}
+.route{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.isle{flex:1 1 60px;min-width:56px;text-align:center;font-size:13px;font-weight:800;padding:8px 2px;border-radius:12px;background:var(--soft);border:2px solid var(--line)}
+.isle.done{background:color-mix(in srgb,var(--w) 20%,var(--surface));border-color:var(--w)}
+.isle.here{background:var(--w);color:#fff;border-color:var(--w)}
+.cargo{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cargo span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
+.bars{display:flex;gap:5px;align-items:flex-end;height:54px;justify-content:center}
+.bars i{width:16px;background:var(--line);border-radius:4px}
+.bars i.on{background:var(--w)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pairs button{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:10px;font-weight:700;min-height:44px}
+.pairs button.sel{border-color:var(--w);background:color-mix(in srgb,var(--w) 15%,var(--surface))}
+.pairs button.done{opacity:.45;border-style:dashed}
+.tree{display:block;margin:0 auto;max-width:100%;height:auto}
+.dark{position:relative;height:470px;border-radius:16px;background:#07080C;overflow:hidden;touch-action:none;user-select:none}
+.dark .clue{position:absolute;width:44%;padding:8px 10px;border-radius:10px;background:#F2EEE3;color:#1A1A1A;font-size:14px;font-weight:700;line-height:1.3;border:0;text-align:right}
+.dark .clue.got{background:#E8C547}
+.dark .shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 85px at var(--x,50%) var(--y,50%),transparent 0,transparent 70px,rgba(0,0,0,.97) 90px)}
+.dark .hint{position:absolute;bottom:10px;inset-inline:0;text-align:center;color:#9aa;font-size:14px;pointer-events:none}
+.order{display:grid;gap:6px}
+.order button{text-align:right;border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;font-weight:600;min-height:44px}
+.order button.placed{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}
+.order button .n{display:inline-block;min-width:26px;font-weight:800;color:var(--good)}
+.phone{max-width:420px;margin:0 auto;background:var(--soft);border:2px solid var(--line);border-radius:26px;padding:12px}
+.phone .ph{display:flex;justify-content:space-between;align-items:center;font-weight:800;padding:4px 6px 10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.bub{max-width:82%;padding:8px 12px;border-radius:16px;margin:6px 0;font-size:15px;line-height:1.4}
+.bub.l{background:var(--surface);border:1px solid var(--line);margin-inline-end:auto;border-end-start-radius:4px}
+.bub.r{background:var(--w);color:#fff;margin-inline-start:auto;border-end-end-radius:4px}
+.bub small{display:block;font-size:12px;font-weight:800;opacity:.75}
+.sys{text-align:center;font-size:13px;color:var(--muted);margin:8px 0}
+.threads{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.threads button{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.threads button.on{background:var(--w);color:#fff;border-color:var(--w)}
+.sortcard{font-size:22px;font-weight:800;text-align:center;padding:26px 12px;border-radius:16px;background:var(--surface);border:2px solid var(--line)}
+.ybtn{background:#E3B505;color:#1A1A1A}
+.bbtn{background:#1F5FD1;color:#fff}
+.gbtn{background:#8A6A12;color:#fff}
+.kbtn{background:#5B2A86;color:#fff}
+.gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:520px){.gifts{grid-template-columns:repeat(2,1fr)}}
+.gift{aspect-ratio:1;border:0;border-radius:14px;background:var(--w);color:#fff;font-family:var(--display);font-size:30px;font-weight:700;position:relative;overflow:hidden}
+.gift::before{content:"";position:absolute;inset:0 calc(50% - 7px);background:rgba(255,255,255,.35)}
+.gift::after{content:"";position:absolute;inset:calc(50% - 7px) 0;background:rgba(255,255,255,.35)}
+.gift span{position:relative;z-index:1}
+.gift.open{background:var(--soft);color:var(--good);border:2px solid var(--good)}
+.gift.open::before,.gift.open::after{display:none}
+.postcard{background:#FBF7EC;color:#2a2418;border-radius:6px;padding:20px;font-family:var(--poem);font-size:20px;box-shadow:0 6px 20px rgba(0,0,0,.18);transform:rotate(-1.2deg);max-width:420px;margin:10px auto}
+.fc{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:16px;min-height:120px;width:100%;text-align:right}
+.fc .t{font-family:var(--display);font-size:32px;font-weight:700;line-height:1}
+.fc .d{margin-top:6px;font-size:15px}
+.fc .w{font-size:13px;margin-top:6px}
+.timer{font-family:var(--display);font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--w)}
+.support{font-size:15px;text-align:center;margin-top:8px}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-weight:800;z-index:20;pointer-events:none;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+.scales{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;margin:10px 0}
+.scales div{flex:1;text-align:center;border-radius:12px;padding:8px;font-weight:800;color:#fff}
+.foot{max-width:980px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(40px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.foot a{font-weight:700}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.filter button{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:700}
+.gate{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);display:grid;place-items:center;padding:16px}
+.gate form{background:var(--surface);border:2px solid var(--ink);border-radius:20px;padding:22px;width:min(420px,100%)}
+.gate h2{font-family:var(--display);font-size:44px;line-height:1}
+.gate label{display:block;font-weight:700;margin-top:12px}
+.gate input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);margin-top:4px}
+.gate .err{color:var(--bad);font-weight:700;min-height:1.4em;margin:8px 0 0}
+.hi{font-size:14px;color:var(--muted);margin:-6px 0 10px}
+.hi button{border:0;background:none;text-decoration:underline;color:var(--muted);padding:0;font-size:14px}
+.filter button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+
+<div id="app" dir="rtl" lang="he"><p style="padding:40px 0;font-size:20px">טוען את אתר התרגול…</p></div>
+<footer class="foot" id="foot">
+  אתר תרגול לא רשמי לבגרות בספרות. הסיכומים מבוססים על חומרי הכיתה ועל היצירות עצמן, ואינם מחליפים את הטקסט המלא ואת הנחיות המורה.
+  <a href="#about">על האתר, המקורות ובדיקת העובדות</a> · עדכון אחרון: דצמבר 2026
+</footer>
+<div id="toast" class="toast" hidden></div>
+<div class="gate" id="gate" hidden><form id="gf" novalidate><h2>רגע לפני שמתחילים</h2><p class="muted">כתבו שם פרטי ושם משפחה. השם נשמר במכשיר שלכם, ונשלח גם ליוצר האתר כדי שיידע מי השתמש בו. לא נאסף שום מידע אחר.</p><label for="gfn">שם פרטי</label><input id="gfn" autocomplete="given-name" maxlength="40" required><label for="gln">שם משפחה</label><input id="gln" autocomplete="family-name" maxlength="40" required><p class="err" id="gerr"></p><button class="btn" style="width:100%;margin-top:6px" type="submit">כניסה לאתר</button></form></div>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem('sifrut8:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('sifrut8:'+k,JSON.stringify(v))}catch(e){}}};
+let P=store.get('p',{});
+function prog(id){return P[id]||(P[id]={game:false,quiz:0,read:false})}
+function save(){store.set('p',P)}
+function totalXP(){let x=0;for(const k in P){const p=P[k];x+=(p.read?10:0)+(p.game?40:0)+(p.quiz||0)*10}x+=store.get('examBest',0)*5+store.get('lightBest',0)*5;return x}
+function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,1800)}
+
+/* ================= DATA ================= */
+const W=[
+{id:'yeshena',kind:'שיר',title:'ישנה בחיק ילדות',author:'רבי יהודה הלוי (ריה"ל)',era:'שירת ימי הביניים · שירת קודש',color:'#D2621E',gameName:'השעון המעורר',
+tldr:`המשורר מעיר את הנשמה שלו כמו הורה שמעיר נער שישן עד שתיים בצהריים: "קומי! הנעורים נגמרו, יש לך כבר שערות לבנות. תתנערי מהשטויות של העולם הזה ותעופי אל אלוהים."`,
+must:[`<b>סוג:</b> שיר קודש מסוג <b>רשות לנשמת</b>: פיוט שנועד לפתוח את התפילה. הדובר פונה אל <b>הנשמה שלו</b> (כמו דיאלוג).`,
+`<b>אקרוסטיכון י-ה-ו-ד-ה</b>: האות הראשונה בכל בית יוצרת את שם המשורר. אופייני לשירת קודש.`,
+`<b>מוטיב הזמן:</b> ילדות ("ישנה בחיק ילדות") ← נעורים ("נעורים כנעורת ננערו") ← זקנה ("מלאכי שיבה").`,
+`<b>דימוי הציפורים מתפתח:</b> ציפורים שמנערות טל ← "דאי כדרור" ← הנשמות שנוהרות אל ה׳ כמו להק.`,
+`<b>ציוויים ותקיפות:</b> דעי, קומי, צאי, ראי, התנערי, דאי, היי. הטון נוזף אבל מאמין שהנשמה מסוגלת להתעורר.`],
+sections:[
+{h:'השיר (עם פירוש מילים)',html:'@POEM_YESHENA'},
+{h:'בית אחר בית',html:`<div class="tablewrap"><table><tr><th>בית</th><th>מה קורה</th><th>אמצעים</th></tr>
+<tr><td>א</td><td>נזיפה: את ישנה כמו תינוקת בחיק אמה, עד מתי? הנעורים כבר עפו ברוח כמו סיבי פשתן.</td><td>שאלה רטורית + שיבוץ (משלי ו, ט: "עד מתי עצל תשכב"); מטאפורה כפולה; דימוי + צימוד נ.ע.ר</td></tr>
+<tr><td>ב</td><td>את חושבת שהצעירות תימשך לנצח? קומי! השערות הלבנות כבר באו להטיף לך מוסר ולבשר שהמוות קרב.</td><td>שאלה רטורית; "מלאכי שיבה" מטאפורה; "במוסר שחרו" שיבוץ (משלי יג, כד); צימוד שחרות/שחרו</td></tr>
+<tr><td>ג</td><td>התנערי מהבלי הזמן (העולם הגשמי, ההנאות) כמו ציפורים שמנערות את הטל בבוקר.</td><td>דימוי "כצפרים"; "רסיסי לילה" מטאפורה לטל; חזרה לשורש נ.ע.ר (מסגרת עם בית א)</td></tr>
+<tr><td>ד</td><td>עופי כמו ציפור דרור כדי להשתחרר מהחטאים ומהיומיום שסוער כמו ים.</td><td>דימוי + צימוד דרור/דרור; צימוד ימים/ימים + דימוי</td></tr>
+<tr><td>ה</td><td>זה הייעוד האמיתי: לרדוף אחרי האל, בחברת הנשמות שנוהרות אל טובו.</td><td>שיבוץ (ירמיהו לא, יא); נהרו = זרמו בהמוניהם וגם זרחו; שיא דימוי הציפורים</td></tr></table></div>`},
+{h:'אמצעים נוספים בשיר כולו',html:`<ul><li><b>חרוז מבריח "רו":</b> ננערו, שחרו, יתנערו, יסערו, נהרו. מדגיש את הדרישה להתנער ולנהור אל הרוחני.</li>
+<li><b>ריבוי ציוויים:</b> דעי, קומי, צאי, ראי, התנערי, דאי, היי. "דרבון" של הנשמה לפעולה.</li>
+<li><b>האנשה:</b> הנשמה מקבלת יחס של אדם (ישנה, שומעת נזיפה).</li>
+<li><b>תקבולת ניגודית:</b></li></ul>
+<div class="tablewrap"><table><tr><th>מצב עכשיו</th><th>מה צריך להיות</th></tr><tr><td>יְשֵנָה (פסיבית)</td><td>מְרַדֶּפֶת (פעילה)</td></tr><tr><td>ילדות, שחרות</td><td>שיבה, זקנה</td></tr><tr><td>מעלך: חטאים, כבלים</td><td>דרור: חופש</td></tr><tr><td>נהנתנות</td><td>רוחניות</td></tr></table></div>`},
+{h:'הרעיון הגדול',html:`<p>חיי העולם הזה זמניים, וחיי העולם הבא נצחיים. לכן צריך "להתכונן" כבר עכשיו: להשתחרר מהזמן ומההנאות, ולעבור מאדישות לעשייה רוחנית. השמים הם סמל לטוהר, ועל הנשמה להצטרף לאלה שכבר בחרו בדרך הנכונה.</p>`}
+],
+quiz:[
+{q:'לאיזה סוג שיר שייך "ישנה בחיק ילדות"?',a:['רשות לנשמת: פיוט שפותח את התפילה','שיר יין של חצר אנדלוסית','קינה על חורבן הבית','שיר אהבה לאישה'],e:'שירת קודש מסוג "רשות לנשמת": בקשת רשות לקרב את הנשמה אל ה׳ בתפילה.'},
+{q:'אל מי פונה הדובר?',a:['אל הנשמה שלו','אל אלוהים','אל בנו הצעיר','אל קהל המתפללים'],e:'כל השיר בנוי כפנייה של הדובר לנשמתו, כמעין דיאלוג.'},
+{q:'"נְעוּרִים כַּנְּעֹרֶת נִנְעֲרוּ": אילו אמצעים יש כאן?',a:['דימוי וצימוד','שיבוץ ושאלה רטורית','אקרוסטיכון ואנאפורה','מטאפורה בלבד'],e:'כ׳ הדימוי (הנעורים כמו נעורת הפשתן שעפה ברוח), ושלוש מילים מהשורש נ.ע.ר במשמעויות שונות = צימוד.'},
+{q:'מה הם "מַלְאֲכֵי שֵיבָה"?',a:['שערות לבנות שמבשרות שהזקנה והמוות קרבים','מלאכים שמגינים על הנשמה','הורים זקנים שמחנכים','חכמי הדור'],e:'מטאפורה: השערות הלבנות הן "שליחים" של הזקנה שבאים להטיף מוסר.'},
+{q:'מה יוצר האקרוסטיכון בשיר?',a:['י-ה-ו-ד-ה','ש-ל-מ-ה','נ-ש-מ-ה','ל-ו-י'],e:'יְשֵנָה, הֲלָעַד, וְהִתְנַעֲרִי, דְּאִי, הֲיִי. המשורר "חותם" את שמו בתפילה.'},
+{q:'איזה דימוי מתפתח לאורך השיר?',a:['דימוי הציפורים: מתנערות מטל, דרור, להק נשמות','דימוי הים: גלים, סערה, נמל','דימוי האש: ניצוץ, להבה, אפר','דימוי הדרך: שביל, צומת, יעד'],e:'מבית ג ועד הסוף: ציפורים, דרור, ובסוף הנשמות שנוהרות אל ה׳ כמו להק.'},
+{q:'"דְּאִי כַדְרוֹר לִמְצוֹא דְרוֹר": מה הצימוד?',a:['דרור = ציפור, דרור = חופש','דאי = עופי, דאי = די','מצוא = למצוא, מצוא = יציאה','אין כאן צימוד'],e:'אותה מילה בשתי משמעויות: עופי כמו ציפור הדרור כדי למצוא חופש מהחטאים.'},
+{q:'מה הניגוד המרכזי שהשיר בנוי עליו?',a:['ישנה (פסיבית) מול מרדפת (פעילה)','עשירה מול ענייה','עיר מול כפר','אהבה מול שנאה'],e:'השיר נפתח ב"ישנה" ומסתיים ב"מרדפת": המעבר מפסיביות לעשייה רוחנית.'}
+],
+bagrut:{q:'הסבירו כיצד מעוצב מוטיב הזמן בשיר, ומה תרומתו לרעיון המרכזי. הביאו שני אמצעים אמנותיים.',pts:[`שלבי החיים: ילדות ("ישנה בחיק ילדות", מטאפורה כפולה), נעורים שחולפים ("נעורים כנעורת ננערו", דימוי + צימוד), זקנה ("מלאכי שיבה", מטאפורה).`,`הזמן = העולם הגשמי וההנאות. "התנערי מן הזמן כצפרים" (דימוי): כמו טל, הזמן חסר ערך וחולף.`,`שאלות רטוריות ("למתי תשכבי?", "הלעד ימי השחרות?") מדגישות שהזמן אוזל ומייצרות דחיפות.`,`רעיון: העולם הזה זמני, העולם הבא נצחי. לכן הנשמה צריכה להתעורר עכשיו ולהתמסר לעבודת ה׳.`]}
+},
+{id:'ithaca',kind:'שיר',title:'איתקה',author:'קונסטנדינוס קוואפיס · תרגום: יורם ברונובסקי',era:'שירה יוונית מודרנית · 1911',color:'#1D6AAE',gameName:'מסע באיים',
+tldr:`כולם רוצים להגיע ליעד מהר. קוואפיס אומר: תבקשו שהדרך תהיה ארוכה. היעד (איתקה) הוא רק הסיבה לצאת, והעושר האמיתי הוא כל מה שאספתם בדרך.`,
+must:[`<b>מסר:</b> הדרך והתהליך חשובים יותר מהיעד. איתקה = מטאפורה למטרה בחיים.`,
+`<b>רקע:</b> האודיסאה של הומרוס. אודיסאוס יוצא מאיתקה למלחמת טרויה (10 שנים) ושב הביתה אחרי מסע של עוד 10 שנים. בדרך: הקיקלופ פוליפמוס (בנו של פוסידון), הלסטריגונים אוכלי האדם. בבית מחכים פנלופה, טלמכוס ו-108 מחזרים.`,
+`<b>המפלצות סמליות:</b> לא תפגוש אותן אלא אם נפשך תעמיד אותן לפניך. כלומר הפחדים נמצאים בתוכנו.`,
+`<b>מבנה:</b> 5 בתים לא שווים, בלי חריזה, פנייה ישירה בגוף שני ("אתה"). מבנה <b>מעגלי/ספירלי</b>: נפתח ונסגר באיתקה, אבל הנוסע שב אחר: חכם ורב ניסיון.`,
+`<b>"איתקות אלה" ברבים:</b> לכל אדם יש איתקה משלו. איתקה הופכת ממקום למושג.`],
+sections:[
+{h:'על המשורר',html:`<p>קוואפיס (1863-1933) נולד באלכסנדריה שבמצרים למשפחה יוונית אמידה, וגדל בסביבה קוסמופוליטית (אנגליה, קונסטנטינופול). רוב חייו הבוגרים עבד כפקיד במשרד ההשקיה באלכסנדריה, ובמקביל כתב שירה עזה. פרסם כ-200 שירים, החשובים שבהם אחרי גיל 40. קרא לעצמו "משורר-היסטוריון" ו"הלני" (בן של תרבות, לא של לאום). סגנונו משלב אירוניה והתפעמות, שפה מדוברת וספרותית.</p><p>השיר נכתב בגרסה ראשונה ב-1894 ופורסם בגרסה סופית ב-1911.</p>`},
+{h:'בית אחר בית',html:`<div class="tablewrap"><table><tr><th>בית</th><th>תוכן</th><th>אמצעים</th></tr>
+<tr><td>1</td><td>צא לדרך ובקש שתהיה ארוכה, "מלאה בהרפתקאות, מלאה בדעת". אל תפחד מהלסטריגונים, הקיקלופים ופוסידון: תפגוש אותם רק אם נפשך תעמיד אותם לפניך.</td><td>פנייה ישירה; אזכורים מהמיתולוגיה (ארמז לאודיסאה); המפלצות הופכות לסמל לפחדים פנימיים</td></tr>
+<tr><td>2</td><td>בקרי קיץ, נמלים חדשים, תחנות מסחר פיניקיות, פנינים, אלמוגים, ענבר, הבנה ובשמים. ובערי מצרים: "ללמד, ללמד מאלה היודעים".</td><td>דימויים חושיים (ראייה, ריח, מגע); ציווי ("עליך לבקר"); חזרה. שני סוגי ידיעה: חוויה אישית מול חוכמת הדורות</td></tr>
+<tr><td>3</td><td>תחשוב כל הזמן על איתקה, זה הייעוד שלך. אבל אל תמהר: עדיף שתגיע זקן ועשיר במה שרכשת. אל תצפה שאיתקה תיתן לך עושר.</td><td>ניגוד: לזכור את המטרה מול האזהרה מחיפזון; ציווי; מטאפורה מתמשכת</td></tr>
+<tr><td>4</td><td>איתקה נתנה לך את המסע. בלעדיה לא היית יוצא. יותר מזה היא לא יכולה לתת.</td><td>האנשה (איתקה כדמות נשית שנותנת מתנה, קשר לפנלופה ולבית); פרדוקס; משפטים קצרים וחדים</td></tr>
+<tr><td>5</td><td>אם תמצא אותה ענייה, היא לא רימתה אותך. כשתשוב חכם ורב ניסיון תבין מה הן "איתקות אלה".</td><td>משלב מקראי ("והיה כי"); לשון רבים "איתקות"; "תשוב" (ולא "תגיע"): מבנה מעגלי</td></tr></table></div>`},
+{h:'איתקה: שתי משמעויות',html:`<div class="cols"><div><span class="chip">ממשית</span><p>אי קטן בים היוני, ביתו של אודיסאוס: בית, משפחה ושלטון. ממנו יצא ואליו שאף לשוב.</p></div><div><span class="chip">סמלית</span><p>יעד נפשי וקיומי. המטרה שמוציאה אותנו לדרך, וגם הבגרות עצמה (כמו שאתם, בסוף י"ב, מתקרבים לסוף המסע שלכם).</p></div></div>`},
+{h:'הערה לגבי חומרי הלימוד',cls:'flag',html:`<ul><li>במצגת ובדף משרד החינוך מופיעה שנת לידה 1886. שנת הלידה הנכונה של קוואפיס היא <b>1863</b> (כפי שמופיע בכותרת המצגת).</li><li>במצגת "ללמוד, ללמוד" מוגדר אנאפורה. אנאפורה היא חזרה <b>בתחילת שורות סמוכות</b>. כאן מדובר בחזרה (הכפלה) בתוך השורה. במבחן עדיף לכתוב "חזרה".</li></ul>`}
+],
+quiz:[
+{q:'מהו המסר המרכזי של "איתקה"?',a:['הדרך והתהליך חשובים יותר מהיעד','חשוב להגיע ליעד מהר ככל האפשר','אסור לצאת מהבית','המטרה מצדיקה את האמצעים'],e:'"שאל כי תארך דרכך": השיר מעדיף את הדרך על פני ההגעה.'},
+{q:'מתי ייתקל הנוסע בלסטריגונים ובקיקלופים?',a:['רק אם נפשו תעמיד אותם לפניו','רק בים פתוח','רק אם יאחר לחזור','בכל מסע, אין דרך להימנע'],e:'המשורר הופך את המפלצות לסמליות: הן הפחדים שאנחנו יוצרים בראש.'},
+{q:'למה בסוף השיר כתוב "איתקות" ברבים?',a:['כי לכל אדם יש איתקה משלו, איתקה היא מושג סמלי','כי יש כמה איים בשם איתקה','טעות תרגום','כדי ליצור חריזה'],e:'איתקה עוברת ממקום קונקרטי למושג אישי וסמלי.'},
+{q:'"איתקה העניקה לך מסע יפה": איזה אמצעי בולט?',a:['האנשה','צימוד','אקרוסטיכון','שאלה רטורית'],e:'איתקה מתוארת כדמות (נשית) שנותנת מתנה. קשר לפנלופה ולבית.'},
+{q:'מה מבנה השיר?',a:['מעגלי/ספירלי: נפתח ונסגר באיתקה, אבל הנוסע חוזר אחר','ליניארי: מתחיל בבית ונגמר בים','סונטה עם חריזה מלאה','דיאלוג בין שתי דמויות'],e:'הנוסע "שב" לאיתקה, אך חכם ורב ניסיון: תזוזה פנימית, לא רק במרחב.'},
+{q:'"והיה כי תמצאנה ענייה": איזה משלב?',a:['מקראי','סלנג','משפטי','עיתונאי'],e:'"והיה כי" הוא צירוף מקראי, חלק משילוב המשלבים בשיר.'},
+{q:'על מה מבוסס השיר?',a:['על האודיסאה של הומרוס','על התנ"ך','על סיפור אהבה של המשורר','על מלחמת העולם הראשונה'],e:'אודיסאוס, מלך איתקה, שמסעו הביתה מטרויה נמשך 10 שנים.'}
+],
+bagrut:{q:'"איתקה" עוסקת ביחס בין היעד לבין הדרך. הסבירו את היחס הזה והראו כיצד הוא מעוצב בשני אמצעים.',pts:[`היעד חשוב כמניע: הדובר מזכיר לחשוב כל הזמן על איתקה, כי זה הייעוד. בלי איתקה לא יוצאים לדרך (בית 4).`,`אבל הערך הוא בדרך: "אל לך להחיש", ולהגיע זקן ו"עשיר בכל מה שרכשת".`,`ניגוד/פרדוקס: המטרה חשובה ולא חשובה בו בזמן. האנשה: איתקה "העניקה" את המסע, ויותר מזה לא תוכל לתת.`,`מבנה מעגלי ולשון רבים "איתקות": כל אדם חוזר לנקודת המוצא כאדם אחר, ולכל אחד איתקה משלו.`]}
+},
+{id:'zemer',kind:'שיר',title:'זמר נוגה',author:'רחל (רחל בלובשטיין)',era:'שירה עברית · העלייה השנייה',color:'#7148AE',gameName:'תדר רחוק',
+tldr:`רחל שולחת קול לאהוב רחוק, בלי לדעת אם הוא בכלל שומע. העולם גדול, אנשים נפגשים לרגע ונפרדים לנצח. ובכל זאת היא מבטיחה לחכות לו עד סוף חייה.`,
+must:[`<b>מבנה מעגלי:</b> בית א אישי ("קולי") ← בית ב כללי (גורל האדם בעולם) ← בית ג אישי שוב ("ימי").`,
+`<b>בית א הוא שאלה אחת ארוכה</b>, עם <b>אנאפורה</b>: "התשמע קולי" פותח שתי שורות. מדגיש ציפייה ואי ודאות.`,
+`<b>תקבולת ניגודית:</b> "קול קורא בעז / קול בוכה בדמי": חזק מול שקט.`,
+`<b>מטאפורה + ריאליזציה:</b> הדרכים = הקשרים בין בני אדם. כמו דרכים, הן "נפגשות לדק, נפרדות לעד". ניגוד: נפגשות/נפרדות, לדק/לעד (דומים בצליל, הפוכים במשמעות).`,
+`<b>סיום:</b> "כחכות רחל לדודה": נאמנות מוחלטת ותקווה למרות קרבת המוות.`],
+sections:[
+{h:'על המשוררת',html:`<p>רחל בלובשטיין (1890-1931), בת העלייה השנייה. עלתה לארץ כחלוצה, אהבה את דגניה והכנרת, ונאלצה לעזוב לתל אביב בגלל מחלת השחפת. לא נישאה ולא היו לה ילדים. שיריה עוסקים בגעגוע ובתחושות אישיות, ורבים מהם הולחנו. נקברה בבית הקברות כנרת. דמותה מופיעה על שטר 20 ש"ח.</p>`},
+{h:'בית אחר בית',html:`<div class="tablewrap"><table><tr><th>בית</th><th>מה קורה</th><th>אמצעים</th></tr>
+<tr><td>א</td><td>הדוברת קוראת לנמען בלי שם ("רחוקי שלי"), רחוק פיזית או נפשית. קולה חזק וגם בוכה בשקט, והיא מקווה שהוא יעבור מעל לזמן וישלח לו ברכה.</td><td>שאלה אחת ארוכה; אנאפורה; חזרה על "קול"; האנשה של הקול; תקבולת ניגודית</td></tr>
+<tr><td>ב</td><td>מעבר לכללי: העולם גדול ויש בו דרכים רבות. הן נפגשות לרגע ונפרדות לעד. האדם מחפש, אבל רגליו כושלות ולא ימצא את מה שאבד.</td><td>מטאפורה (דרכים = קשרים); ריאליזציה של המטאפורה; ניגוד + מצלול</td></tr>
+<tr><td>ג</td><td>חזרה לגוף ראשון: אולי סוף ימיה קרוב ויום הפרידה קרב. ובכל זאת היא תחכה לו עד שייכבו חייה, "כחכות רחל לדודה".</td><td>חזרה ("כבר קרוב"); "אולי" (אי ודאות); ארמז לסיפור רחל ויעקב</td></tr></table></div>`},
+{h:'ריאליזציה של מטאפורה, בפשטות',html:`<p>לוקחים מטאפורה ומפתחים חלק ממנה כאילו הוא ממשי. <b>אם</b> הדרכים = פגישות וקשרים בין אנשים, <b>אז</b> הקשרים מתנהגים כמו דרכים: נפגשות בצומת לרגע, וממשיכות כל אחת לכיוון אחר.</p>`},
+{h:'אופטימית או פסימית?',html:`<p>תשובה טובה במבחן: <b>גם וגם</b>. בית א מסתיים בתקווה (ברכה שעוברת מעל לזמן) אבל בצורת שאלה, כלומר בלי ודאות. בית ב פסימי (פרידה לעד, "לא יוכל למצוא"). בית ג משלב קרבת מוות עם נאמנות ותקווה.</p><p class="note">תוספת שלא מופיעה במצגת: "כחכות רחל לדודה" נקרא לרוב כארמז לרחל ויעקב (בראשית כט), שבו <b>יעקב</b> עבד שבע שנים בשביל רחל. כאן התפקיד מתהפך: רחל היא שמחכה. וזה גם שמה של המשוררת עצמה. כדאי לבדוק עם המורה אם זה נדרש.</p>`}
+],
+quiz:[
+{q:'מיהו הנמען בשיר?',a:['אהוב רחוק ללא שם ("רחוקי שלי")','אלוהים','אמה של הדוברת','הקוראים'],e:'זהותו לא ידועה ואין לו שם. ברור רק שהוא רחוק, פיזית או נפשית.'},
+{q:'"התשמע קולי" בפתיחת שתי שורות: איזה אמצעי?',a:['אנאפורה','צימוד','אקרוסטיכון','שיבוץ'],e:'חזרה על מילים בתחילת שורות סמוכות. מדגישה רצון, ציפייה ואי ודאות.'},
+{q:'"קול קורא בעז, קול בוכה בדמי" הוא:',a:['תקבולת ניגודית','דימוי','ארמז','שאלה רטורית'],e:'אותו רעיון (קול) במילים מנוגדות: עוצמה מול דממה.'},
+{q:'מה משתנה בבית ב?',a:['מעבר מחוויה אישית לנושא כללי: גורל האדם בעולם','מעבר מעבר להווה','הדוברת פונה לאלוהים','מופיעה דמות חדשה'],e:'הדרכים בעולם, הפגישות והפרידות: אמירה אוניברסלית ולא פרטית.'},
+{q:'"הדרכים" בבית ב הן מטאפורה ל:',a:['קשרים ופגישות בין בני אדם','מסעות החלוצים בארץ','כבישים בעמק','הדרך לגן עדן'],e:'הקשרים, כמו דרכים, נפגשות לזמן קצר ונפרדות לעד.'},
+{q:'"נפגשות לדק, נפרדות לעד": מה מיוחד בזוגות המילים?',a:['דומות בצליל אבל הפוכות במשמעות','הן מילים נרדפות','הן מילים לועזיות','הן שיבוץ מהתנ"ך'],e:'נפגשות/נפרדות, דק/עד: מצלול דומה, משמעות מנוגדת.'},
+{q:'מה מבנה השיר?',a:['אישי, כללי, אישי (מעגלי)','כללי, כללי, אישי','שאלה, תשובה, שאלה','דיאלוג בין שני דוברים'],e:'בית ג חוזר לגוף ראשון ולנקודת הראות האישית.'}
+],
+bagrut:{q:'הראו כיצד השיר נע בין האישי לכללי, ומה תרומת המעבר הזה למשמעות.',pts:[`בית א אישי: "התשמע קולי, רחוקי שלי", אנאפורה ושאלה ארוכה שמבטאות ציפייה ואי ודאות.`,`בית ב כללי: "תבל זו רבה...". מטאפורת הדרכים וריאליזציה שלה: אנשים נפגשים לדק ונפרדים לעד.`,`בית ג חוזר לאישי: קרבת המוות ("אחרון ימי... אולי"), ובכל זאת הבטחה לחכות לו עד סוף חייה.`,`תרומה: הכאב הפרטי מקבל תוקף אוניברסלי (זה גורל כל אדם), ולכן הנאמנות של הדוברת בסוף בולטת עוד יותר.`]}
+},
+{id:'lehashir',kind:'שיר',title:'להשאיר',author:'שלמה טנאי',era:'שירה עברית · מתוך "רגלי המבשר" (1976)',color:'#56731A',gameName:'שורשים בחושך',
+tldr:`שיר קצרצר עם עצה אחת: לא לחשוף הכול. גם העץ מראה רק גזע ועלים ומשאיר את השורשים בחושך. גם אלוהים מראה רק שמש, ירח וכוכבים. אז גם בן אדם לא צריך "לפרוש" את עצמו עד הסוף.`,
+must:[`<b>אנאפורה:</b> כל אחד משלושת הבתים פותח ב"לא" + שם פועל (לא לומר / לא לעבור / לא לפרוש). יוצר תחושה של ציווי.`,
+`<b>אנלוגיה בבית 1:</b> אדם כמו עץ. גלוי: גזע ועלים. נסתר: שורשים באפלה. ו<b>האנשה</b>: "העץ אומר".`,
+`<b>אנלוגיה בבית 2:</b> אדם כמו העולם שאלוהים ברא. גלוי: שמש, ירח, כוכבים. נסתר: יקומים מעבר.`,
+`<b>ארמז:</b> "מכאובי הדעת" ← קהלת א, יח: "ויוסיף דעת, יוסיף מכאוב". ידע מביא כאב.`,
+`<b>בית 3 = שורה אחת:</b> מסקנה חדה כמו פתגם. "תֹּם" = סוף, וגם רמז לתום ותמימות. יש שקוראים את השיר כ<b>ארס-פואטי</b> (על הקושי של משורר בחשיפה).`],
+sections:[
+{h:'על המשורר',html:`<p>שלמה טנאי (1919-2000) נולד בפולין ועלה לארץ ב-1929. אביו נספה בשואה. פרסם את שירו הראשון ב-1938 בעיתון "דבר", ואת ספר השירה הראשון ב-1947. עבד כעיתונאי, ומיוחס לו רעיון שבוע הספר העברי.</p>`},
+{h:'הכיוון של השיר: למטה, למעלה, ובאמצע האדם',html:`<div class="tablewrap"><table><tr><th>בית</th><th>הציווי</th><th>הדוגמה</th><th>גלוי</th><th>נסתר</th></tr>
+<tr><td>1</td><td>לא לומר את הכול</td><td>העץ</td><td>גזע ועלים</td><td>שורשים באפלה (למטה)</td></tr>
+<tr><td>2</td><td>לא לעבור כל הגבולות</td><td>אלוהים</td><td>שמש, ירח, כוכבים</td><td>יקומים מעבר (למעלה)</td></tr>
+<tr><td>3</td><td>לא לפרוש את האדם עד תום</td><td>האדם עצמו</td><td colspan="2">המסקנה: גם באדם צריך להשאיר משהו סמוי</td></tr></table></div>`},
+{h:'מושגים שחייבים לדעת כאן',html:`<ul><li><b>שאלות קיומיות-פילוסופיות:</b> שאלות על משמעות החיים (למה אנחנו חיים? האם יש אלוהים?).</li><li><b>אנלוגיה:</b> הקבלה בין שני דברים כדי להסביר רעיון מורכב בעזרת דבר פשוט.</li><li><b>ארמז (אלוזיה):</b> רמז לטקסט או אירוע מחוץ ליצירה.</li><li><b>ארס-פואטי:</b> שיר שעוסק בכתיבה וביצירה עצמה.</li></ul><p>בבית 3 הדובר ממליץ לשמור על פרטיות ודיסקרטיות, ואולי גם רומז לאנשים שמדברים רק על עצמם.</p>`}
+],
+quiz:[
+{q:'מה המסר העיקרי של "להשאיר"?',a:['להשאיר דברים סמויים, לא לחשוף הכול','לומר תמיד את כל האמת','לחקור עד שמגיעים לתשובה','לחזור לטבע'],e:'המלצה לאדם לא לגלות ולא לחשוף הכול.'},
+{q:'מה המשותף לפתיחות שלושת הבתים?',a:['כולם פותחים ב"לא" + שם פועל (אנאפורה)','כולם פותחים בשאלה','כולם פותחים בשם של אל','כולם מתחרזים'],e:'מילה נחרצת שמדגישה את המסר ויוצרת תחושת ציווי.'},
+{q:'"גם העץ אומר...": אילו אמצעים?',a:['אנלוגיה בין אדם לעץ והאנשה','צימוד ושיבוץ','דימוי ואקרוסטיכון','שאלה רטורית'],e:'עצים לא "אומרים", בני אדם אומרים: האנשה. והעץ מקביל לאדם: אנלוגיה.'},
+{q:'"מכאובי הדעת" הוא ארמז ל:',a:['קהלת: "ויוסיף דעת, יוסיף מכאוב"','בראשית: עץ הדעת בלבד','משלי: "עד מתי עצל תשכב"','ירמיהו: "ונהרו אל טוב ה׳"'],e:'קהלת א, יח. עם הידע וההבנה בא גם כאב.'},
+{q:'למה הבית השלישי קצר כל כך?',a:['זו מסקנה חדה שנובעת משני הבתים, כמו פתגם','כי המשורר לא סיים לכתוב','כדי לחרוז','כי זה ציטוט'],e:'שני בתים מדגימים (עץ, אלוהים), והשלישי מסכם בשורה אחת.'},
+{q:'מה המשמעות הכפולה של "עד תֹּם"?',a:['עד הסוף, וגם רמז לתום ותמימות','עד הבוקר, וגם עד הערב','עד המוות, וגם עד הלידה','אין משמעות כפולה'],e:'פירוש מוחלט של האדם עלול לפגוע בתמימות ובמסתורין שבו.'}
+],
+bagrut:{q:'הסבירו את שתי האנלוגיות בשיר וכיצד הן מובילות למסקנה בבית האחרון.',pts:[`בית 1: אדם כמו עץ. גלוי (גזע ועלים) מול נסתר (שורשים באפלה). האנשה: "העץ אומר".`,`בית 2: אדם כמו הבריאה. אלוהים "מספר" רק שמש, ירח וכוכבים ומשאיר יקומים. ארמז לקהלת: "מכאובי הדעת", ידע מוחלט כואב.`,`האנאפורה "לא" + שם פועל בונה קוד התנהגות של ציווי.`,`בית 3 בשורה אחת: "לא לפרוש את האדם עד תום". אם הטבע והאל משאירים סמוי, גם האדם צריך. "תם" = סוף וגם תמימות.`]}
+},
+{id:'adonit',kind:'סיפור',title:'האדונית והרוכל',author:'ש"י עגנון',era:'סיפור אלגורי-פנטסטי · נכתב ב-1942',color:'#A0303B',gameName:'מפענח האלגוריה',
+tldr:`רוכל יהודי בשם יוסף נתקע אצל אדונית יפה ומסתורית ביער, מתאהב, נשאר, מפסיק לשמור על זהותו. מתברר שהיא אוכלת את בעליה. הוא ניצל רק כי יצא לקרוא קריאת שמע. ומתחת לסיפור האימה: אלגוריה על היהודים בגולה מול עולם הגויים, שנכתבה כשהגיעו הידיעות על השואה.`,
+must:[`<b>אלגוריה:</b> יוסף הרוכל = העם היהודי בגולה. הילני האדונית = עולם הגויים (ובסיכום: גרמניה הנאצית). הסיפור נכתב ב-1942.`,
+`<b>שמות:</b> יוסף (יוסף המקראי שלא התפתה לאשת פוטיפר, ונדודי בני ישראל). הילני (הלנה, היופי היווני, וגם הסיבה לחורבן טרויה).`,
+`<b>מפנה:</b> קריאת שמע ("אבי שבשמים כמה נתרחקתי"). <b>שיא:</b> הרגע שבו הרוכל ניצל. <b>פואנטה אירונית:</b> היא שוחטת את עצמה, והיהודי מטפל בה.`,
+`<b>מוטיבים:</b> ח.ז.ר (מחזר על הפתחים, חיזור אחר אישה, אחר אלוהים אחרים, חזרה בתשובה), הסעודה, החיה (הכלבה), הסכין (רמז מטרים), הדרך.`,
+`<b>סיום מעגלי ופתוח:</b> "טען קופתו על כתפיו והלך לו". הלקח לא נלמד, הוא ממשיך לנדוד.`],
+sections:[
+{h:'העלילה בקצרה',html:`<ol><li>רוכל יהודי מגיע לבית בודד ביער. האדונית קונה ממנו <b>סכין ציידים</b>.</li><li>הוא מאבד את הדרך, חוזר לביתה, ישן ברפת, מתקן לה את הגג ונשאר.</li><li>בעלה "נהרג", היא לא מפרטת. הוא מחניף, הם מתאהבים, הוא ישן במיטת בעלה ומתחבר לאנשי המקום.</li><li>הוא אף פעם לא רואה אותה אוכלת. התשובות שלה: "דם אנשים אני שותה ובשר אדם אני אוכלת", "כל המרבה לשאול מעמיק לו שאול".</li><li>מתברר שהיו לה בעלים רבים. היא מביטה בגרונו ולועגת. הוא חולם על סכין בלבו וכלבה בגרונו.</li><li>לילה אחד הוא יוצא החוצה לקרוא <b>קריאת שמע</b> (בחדר יש פסל נוצרי). כשחוזר: המיטה מלאה חורים, והיא על הרצפה עם סכין. היא נעצה בעצמה.</li><li>היא נושכת את גרונו אבל דוחפת אותו: "דמו מי קרח". הוא מטפל בה, אבל היא לא אוכלת כי רגילה רק לבשר בעליה. היא מתה ביום החמישי.</li><li>האדמה קפואה, הוא שם את גופתה בארון על הגג, העופות אוכלים אותה. הוא לוקח את הסחורה וממשיך לנדוד.</li></ol>`},
+{h:'שני מישורים',html:`<div class="tablewrap"><table><tr><th></th><th>גלוי (פרטי)</th><th>סמוי (לאומי)</th></tr>
+<tr><td>מניעים</td><td>אין לו משפחה; קסם העולם הזר; תשוקה לאישה הזרה</td><td>ניתוק מהעבר היהודי; רצון בקידום; רגשי נחיתות; דחף לא רציונלי</td></tr>
+<tr><td>תוצאות</td><td>אובדן סימני הזהות; שנאה; תלות; הוא עצמו נותן את הסכין</td><td>התבוללות; שנאה; קשר כפייתי; היהודים נותנים את כלי ההשמדה</td></tr>
+<tr><td>אופי</td><td>היא: יפה אבל לא אנושית. הוא: תמים, אבל מוסרי (מנסה להציל אותה)</td><td>הגויים: מושכים אך בלתי אנושיים. היהודים: תמימים, אבל עולם הומאני-מוסרי</td></tr>
+<tr><td>מסקנה</td><td>ההצלה בחזרה ליהדות (קריאת שמע). אבל הוא לא לומד וממשיך לנדוד</td><td>ההצלה בשיבה ליהדות. הלקח לא נלמד, ממשיכים לחיות בין הגויים</td></tr></table></div>`},
+{h:'הסיפור הפנטסטי',html:`<p>בית בודד ביער אפל, גשם בלי הפסקה, קרני חיות על הקירות, עיניים נוצצות, סכין שעוברת מיד ליד. עלילה שלא כבולה לריאליזם, טשטוש בין חי למת, אדם לחיה, מציאות לחלום. ההיסוס "האם זה באמת קרה?" הוא לב החוויה הפנטסטית. האדונית עוברת <b>הנמכה</b>: מאדם לחיה (ערפדית, קניבלית).</p>`},
+{h:'הדמויות',html:`<div class="cols"><div><span class="chip">יוסף הרוכל</span><p><b>אקטיבי</b> בהתחלה (יוזם, מוכר, מתקן, מחניף) ← <b>פסיבי</b> באמצע (מפסיק לאכול כשר, מאבד ייחוד) ← <b>אקטיבי</b> מקריאת שמע ועד הסוף. תמים, סקרן, קל דעת, עיוור לסכנה, אבל מוסרי. החלום מבטא את פחדיו: סכין, אבן וקרח (הנצרות), כלבה (הגויה).</p></div><div><span class="chip">הילני האדונית</span><p>יפה, מושכת, מתנשאת, בטוחה בעצמה, דמונית. אקטיבית כמעט עד הסוף. התוכנית: לפטם את הרוכל כדי לשחוט ולאכול אותו. בסוף עוברת הנמכה מאדם לחיה.</p></div></div>`},
+{h:'מספר ואירוניה',html:`<p><b>מספר כל-יודע ואירוני</b>, שמפזר רמזים מטרימים ושומר על פער: הקורא מרגיש את האסון מתקרב, והרוכל חי באשליה. דוגמה: הדימוי לשמשון ודלילה, עוד לפני שיוסף מעלה בדעתו בגידה.</p><ul><li>היא רומזת לשחיטה ומעמידה פני אוהבת.</li><li>הוא בטוח שזכה בחיים טובים בזכות חוכמתו, ובעצם הוא קורבן.</li><li>הפואנטה: כל הרמזים מראים שהיא תשחט אותו, ובסוף היא שוחטת את עצמה.</li></ul>`}
+],
+quiz:[
+{q:'מה מייצג יוסף הרוכל במישור האלגורי?',a:['את העם היהודי בגולה','את התנועה הציונית','את הכנסייה','את המספר עצמו'],e:'יוסף, השם המקראי והנודד, מייצג את היהודים שחיים בין הגויים.'},
+{q:'מהו המפנה בסיפור?',a:['יוסף יוצא לקרוא קריאת שמע','האדונית קונה סכין','יוסף מתקן את הגג','העופות אוכלים את הגופה'],e:'"אבי שבשמים כמה נתרחקתי": המודעות לטעות, והמעבר מפסיביות לאקטיביות.'},
+{q:'איזה תפקיד יש לסכין שיוסף מוכר בפתיחה?',a:['רמז מטרים, וסמל לכך שהיהודי עצמו נותן את כלי ההשמדה','סתם פרט צבעוני','סמל לאהבה','סימן שיוסף רוצה לצוד'],e:'אותה סכין משמשת אותה בניסיון הרצח.'},
+{q:'מה המשמעויות של מוטיב ח.ז.ר?',a:['מחזר על הפתחים, חיזור אחר אישה, אחר אלוהים אחרים, חזרה בתשובה','רק חיזור אחרי אישה','רק חזרה הביתה','חזרה על אותן מילים בדיאלוג'],e:'מוטיב מארגן שמקבל משמעות חדשה בכל פעם, ויוצר מסגרת.'},
+{q:'מה הפואנטה האירונית?',a:['האדונית שוחטת את עצמה והיהודי מטפל בה','יוסף הורג את האדונית','יוסף נאכל','האדונית מתגיירת'],e:'כל הרמזים מכוונים לשחיטת הרוכל, והסוף הפוך.'},
+{q:'מה מלמד משפט הסיום "טען קופתו על כתפיו והלך לו"?',a:['סיום מעגלי ופתוח: הלקח לא נלמד, הנדודים נמשכים','יוסף עלה לארץ ישראל','יוסף פתח חנות','הסיפור מסתיים בחתונה'],e:'המשפט חוזר לפתיחה. אין לדעת מה עלה בגורלו, ואולי הכול יקרה שוב.'},
+{q:'איזה סוג מספר יש בסיפור?',a:['כל-יודע ואירוני, עם רמזים מטרימים','מספר גיבור בגוף ראשון','מספר עד מוגבל','אין מספר, רק דיאלוג'],e:'המספר יודע יותר מהרוכל ורומז לקורא.'}
+],
+bagrut:{q:'הסבירו כיצד "האדונית והרוכל" פועל כאלגוריה, והביאו שני סימנים לכך מהסיפור.',pts:[`אלגוריה = מישור ממשי שמסמן מישור מופשט. יוסף = העם היהודי בגולה; הילני = עולם הגויים (גרמניה הנאצית, 1942).`,`שמות: יוסף (המקראי, נדודים, פיתוי אשת פוטיפר). הילני (יופי יווני, חורבן טרויה).`,`מנהגים: קריאת שמע מול פסל נוצרי. מוטיב הסעודה: הוא מתרחק מהיהדות, והיא מפטמת אותו.`,`מסר: התבוללות לא מעלימה את השנאה אלא מגבירה אותה. ההצלה בשיבה לזהות היהודית (קריאת שמע). הסיום המעגלי: הלקח לא נלמד.`]}
+},
+{id:'ivveret',kind:'סיפור',title:'העיוורת',author:'יעקב שטיינברג',era:'סיפור עברי · 1912',color:'#4A4F63',gameName:'בחושך',
+tldr:`חנה, צעירה עיוורת, משודכת לבעל שאמה שיקרה עליו. היא לא רואה, אבל מרגישה, שומעת וממששת, ומרכיבה לאט את האמת. בסוף, אחרי מות התינוקת, היא נתקלת באבנים ומבינה: היא גרה בבית קברות, ובעלה הוא הקברן.`,
+must:[`<b>סיפור מתח עם פואנטה</b> וסיפור חידה: רמזים מטרימים מובילים לגילוי בסוף, שנותן פירוש חדש לכל הסיפור.`,
+`<b>נקודת תצפית צמודה לחנה:</b> המספר "מעוור" גם את הקורא. מודגשים צעדים, דפיקות וקולות.`,
+`<b>עיוורון כפול:</b> חנה עיוורת פיזית אבל "רואה" פנימית. ישראל רואה, אבל עיוור נפשית. וגם החברה עיוורת ל"אנשים השקופים".`,
+`<b>מוטיבים:</b> מוות (המרכזי), אמת ושקר, בדידות, דממה.`,
+`<b>הסיום:</b> פתרון לחידה, לא לבעיה. גורלה לא משתנה, אבל המעבר מאי-ידיעה לידיעה הוא ניצחון קטן: לחיות בעיניים פקוחות.`],
+sections:[
+{h:'על הסופר והעלילה',html:`<p>יעקב שטיינברג (1887-1947) נולד באוקראינה, פעל באודסה ובוורשה, עלה לארץ ב-1914, כתב ב"הפועל הצעיר", ב"דבר" והיה מעורכי "מאזניים".</p><p>חנה העיוורת נישאת בעל כורחה לרבי ישראל. האם סיפרה לה שקרים: שהוא אלמן בן 30, בלי ילדים, סוחר טבק עם בית מרווח. חנה מתחקה אחרי האמת. הבעל גס, מנתק אותה מהעולם. כשנולדת בת היא מאושרת לרגע, אבל מגפה הורגת את התינוקת. ישראל אדיש. חנה מסרבת לתת לקברן לקחת את בתה, נרדמת, ומתעוררת לגלות שהגופה נעלמה. בחוץ היא נתקלת באבנים גדולות, ממששת ומבינה: בית קברות, ובעלה הקברן.</p>`},
+{h:'הדמויות',html:`<div class="cols"><div><span class="chip">חנה</span><p>תלויה בזולת, נזנחת ע"י משפחתה. <b>פסיבית פיזית אבל אקטיבית מחשבתית</b>: חשדנות, אינטואיציה, חושים מחודדים. ההתקוממות הפיזית היחידה: הסירוב למסור את גופת בתה (נידון לכישלון).</p></div><div><span class="chip">ישראל הקברן</span><p>מאופיין מבחוץ בלבד: "יהודי צנום, גבה קומה והולך שחוח", דפיקות מטה, צעדים כבדים, נהימה. עולמו הפנימי לא מתואר. "מראה הפוכה" לחנה. מזוהה עם מקצועו: מגיב למות בתו כקברן, לא כאב. שני בניו כבדי פה.</p></div></div>`},
+{h:'האווירה ואיך נבנית',html:`<ul><li><b>משפט הפתיחה:</b> "לחנה העיוורת הגידו לפני חתונתה..." יוצר חוסר אמון מהרגע הראשון.</li><li>האם נשבעת 3 פעמים "ככה אראה בנחמה": שבועה שמסתירה שקר.</li><li>"הבית המרווח", "החצר הגדולה", "מוטב שתשבי בבית": מסתירים יותר משמגלים.</li><li>תשובות לא אמינות של הבעל (מחלת הדודה), דפיקות בלילה שלא מפתיעות אותו.</li><li>הקרובים ביותר (אם ובעל) הם אלה שמשקרים: מתח ומועקה.</li></ul>`},
+{h:'לידת הבת: אושר מדומה',html:`<p>רגע של שמחה: חנה שרה ליד העריסה, יורד שלג (סמל לניקיון וטוהר), הכול שקט. אבל הלידה רק "משהה" את התנועה לעבר המוות. המסר האירוני: האושר הוא שהייה קלה לפני הקץ. <b>"האדם בבית המוות והמוות בבית האדם"</b>.</p>`},
+{h:'מוטיב הדממה',html:`<p>חנה מקשיבה בדממה לאמה; הבעל ממעט לדבר; הילדים "שוקטים ונוחים כשתי יונים"; סביבת בית הקברות; הדממה כשהתינוקת מפסיקה לנשום. הדממה נשברת רק בגילוי, בשריקה איומה שפורצת מגרונה של חנה.</p>`}
+],
+quiz:[
+{q:'מה סוג הסיפור?',a:['סיפור מתח עם פואנטה (סיפור חידה)','סיפור אלגורי על העם היהודי','סיפור פנטסטי עם מפלצות','סיפור התבגרות קומי'],e:'רמזים מטרימים לאורך הסיפור והגילוי המפתיע בסוף.'},
+{q:'למה נקודת התצפית צמודה לחנה?',a:['כדי "לעוור" גם את הקורא וליצור מתח ומסתורין','כי חנה היא המספרת בגוף ראשון','כדי להסביר את מחשבות ישראל','כדי לקצר את הסיפור'],e:'אנחנו יודעים רק מה שחנה שומעת, ממששת ומבינה.'},
+{q:'איך מאופיין ישראל בעיקר?',a:['דרך מראה חיצוני וקולות: מטה, צעדים, נהימה','דרך מונולוגים פנימיים ארוכים','דרך מכתבים שכתב','דרך מה שבניו מספרים'],e:'עולמו הפנימי לא מתואר, אולי כי הוא כמעט לא מדבר.'},
+{q:'מה המשמעות הכפולה של "עיוורון" בסיפור?',a:['חנה עיוורת פיזית, ישראל עיוור נפשית','חנה עיוורת בעין אחת, ישראל בשתיים','עיוורון לצבעים ועיוורון לילה','אין משמעות כפולה'],e:'וגם עיוורון החברה ל"אנשים השקופים".'},
+{q:'מה מסמל השלג ביום הלידה?',a:['ניקיון וטוהר, רגע של אושר (מדומה)','את המוות שמתקרב בלבד','את החורף ברוסיה','את העושר של הבעל'],e:'אבל האושר הוא רק השהייה לפני הקץ.'},
+{q:'מה מתגלה בפואנטה?',a:['הבית נמצא בבית קברות ובעלה הוא הקברן','בעלה הוא סוחר טבק עשיר','חנה בעצם רואה','האם באה לקחת אותה'],e:'האבנים הגדולות הן מצבות.'},
+{q:'האם הסיום הוא "פתרון"?',a:['פתרון לחידה אבל לא לבעיה: גורלה לא משתנה','כן, חנה בורחת','כן, הבעל מתחרט','לא, אין פואנטה'],e:'ובכל זאת, המעבר מאי-ידיעה לידיעה הוא ניצחון קטן.'}
+],
+bagrut:{q:'הסבירו כיצד נקודת התצפית ומוטיב הדממה בונים את אווירת המתח בסיפור.',pts:[`נקודת התצפית צמודה לחנה העיוורת: הקורא יודע רק מה שהיא שומעת וממששת, ולכן גם הוא "עיוור".`,`העולם בנוי מקולות: צעדים, דפיקות מטה, שיעול. כל קול הוא רמז מטרים (שיעול = לא סוחר טבק; דפיקות = זקן).`,`דממה: האם, הבעל השותק, הילדים "כשתי יונים", הבית בקצה. הדממה מגבירה סודיות ובדידות ובונה את אווירת המוות.`,`הדממה נשברת בפואנטה, בשריקה של חנה כשהיא מבינה שהיא בבית קברות: שיא המתח ופתרון החידה.`]}
+},
+{id:'banana',kind:'סיפור',title:'יום נפלא לדגי הבננה',author:'ג׳.ד. סלינג׳ר',era:'סיפור אמריקני · 1948',color:'#1F5FD1',gameName:'צ׳אטים + צהוב/כחול',
+tldr:`סימור חזר מהמלחמה פגוע בנפשו. אשתו מוריאל מדברת עם אמה בטלפון על שמלות ושיזוף. סימור מדבר באמת רק עם ילדה קטנה על החוף, ומספר לה על דגי בננה שנתקעים בחור. בסוף הוא חוזר לחדר ויורה בעצמו. כל הסיפור הוא על תקשורת שלא מצליחה לקרות.`,
+must:[`<b>תקשורת:</b> 5 שיחות, והחמישית לא התקיימה. המוטו (קואן זן): "מהו הצליל של מחיאת כף אחת?"`,
+`<b>שיחת מוריאל ואמה:</b> קטועה, מערבבת עיקר וטפל, קלישאות, חזרות. אנשים שטחיים שלא מתקשרים באמת.`,
+`<b>צהוב מול כחול:</b> צהוב = העולם החיצוני, החומרני והשטחי (מלון, שמש, מוריאל). כחול = העולם הפנימי והרוחני של סימור (ים, פסנתר, שירה, ילדות).`,
+`<b>שלושה סיפורים קטנים</b> שסימור מזדהה עם הנרדף בהם: הילד והנמרים, כלב הבולדוג, ודגי הבננה (= סימור שנכנס ל"חור" של המלחמה).`,
+`<b>שמות:</b> See More (רואה יותר) Glass (זכוכית: שביר, שקוף; משקפיים). סיביל = נביאה. הכותרת אירונית, ו-go bananas = להשתגע.`],
+sections:[
+{h:'העלילה',html:`<p>סימור נישא למוריאל לפני מלחמת העולם השנייה. במלחמה הוצב באירופה (שלח ממנה ספר שירה בגרמנית) וחזר פגוע בנפשו, אושפז בבית חולים צבאי. אחרי השחרור עשה מעשים משונים (חלון, תמונות, עץ). הוריה של מוריאל חושבים שהוא מסוכן.</p><p>הזוג יוצא לחופשה במלון בפלורידה. חלק 1: מוריאל בטלפון עם אמה. חלק 2: סימור על החוף עם סיביל, ילדה קטנה, נכנס איתה למים. בסוף הוא עולה במעלית, מתעמת עם אישה, נכנס לחדר, ולצד מוריאל הישנה יורה בעצמו.</p>`},
+{h:'מוריאל וסימור',html:`<p>סימור: רוחני ורגיש, לא מובן לסביבה. מוריאל: שטחית, לא מבינה אותו. שכחה את ספר השירה ששלח לה, ולא הבינה למה ביקש שתלמד גרמנית. הוא קורא לה באירוניה "מיס פרייארית רוחנית של 1948". משפחתה רואה בו "לא נורמלי": כל מי שחורג מהנורמה נחשב מסוכן. הנתק התקשורתי הוא חלק מרכזי במה שמוביל אותו לסוף.</p>`},
+{h:'הצהוב והכחול',html:`<div class="cols"><div><span class="chip">העולם הצהוב</span><p>שמש פלורידה, המלון ואורחיו, חול הים, מוריאל ומשפחתה, בגד הים (הצהוב!) של סיביל, שמן השיזוף, דגי הבננה. חומרני, רדוד, מאיים על עולמו הפנימי של סימור.</p></div><div><span class="chip">העולם הכחול</span><p>הים, חדר האוקיאנוס עם הפסנתר, סימור בחלוק ובבגד ים כחול שמתחבא מהשמש, שרון ליפשיץ, ספרי השירה, הילדות. רוחני ועמוק, רואה את הסמוי. ההתבגרות = מעבר מכחול לצהוב.</p></div></div>`},
+{h:'שלושת הסיפורים הקטנים',html:`<ol><li><b>הילד והנמרים</b> (סיפור ילדים ישן): ילד על עץ, שישה נמרים (צהובים) סביבו. רבים מול יחיד.</li><li><b>כלב הבולדוג:</b> ילדות במלון נועצות בו מקלות של סוכריות. היצור החריג והחלש מותקף.</li><li><b>דגי הבננה:</b> נכנסים לחור, זוללים בננות, משמינים ולא יכולים לצאת, ומתים מ"קדחת בננות". החור = המלחמה, הבננות = ההרג, הקדחת = המחלה הנפשית. כשסיביל אומרת שראתה דג בננה, סימור מבין: זה הוא.</li></ol>`},
+{h:'רגע לפני שממשיכים',html:`<p class="support">הסיפור עוסק בהתאבדות. אם הנושא מעורר אצלכם משהו, אפשר לפנות ליועצת או לער"ן בטלפון 1201 (גם בצ׳אט באתר ער"ן).</p>`}
+],
+quiz:[
+{q:'מהו הנושא המרכזי של הסיפור?',a:['תקשורת, ובעיקר היעדרה','מלחמת העולם השנייה בשדה הקרב','חופשה משפחתית מצחיקה','מוזיקה וג׳אז'],e:'הסיפור בנוי על 5 שיחות, והחמישית לא קרתה.'},
+{q:'איך מאופיינת שיחת הטלפון בין מוריאל לאמה?',a:['קטועה, מערבבת עיקר וטפל, מלאה קלישאות וחזרות','עמוקה ורגשית','שקטה וארוכה','בשפה זרה'],e:'הן מדברות על מצבו של סימור ועל בגדים באותה נשימה.'},
+{q:'מה מייצג "העולם הכחול"?',a:['את עולמו הפנימי והרוחני של סימור והילדות','את המלון והבורגנות','את הצבא','את משפחת מוריאל'],e:'ים, פסנתר, שירה, תום הילדות.'},
+{q:'מה מסמל סיפור דגי הבננה?',a:['את סימור שנכנס ל"חור" המלחמה ולא מצליח לצאת','את החיים הטובים בפלורידה','את סיביל שאוהבת בננות','את הכלכלה האמריקנית'],e:'החור = המלחמה, זלילת הבננות = ההרג, הקדחת = המחלה הנפשית.'},
+{q:'מה הרמז בשם See More Glass?',a:['רואה יותר; זכוכית: שביר ושקוף','שם של עיר בגרמניה','שם של משקה','אין לו משמעות'],e:'סיביל מבטאת "סי מור". Glass גם משקפיים: זווית ראייה ייחודית.'},
+{q:'למה השם "יום נפלא לדגי הבננה" אירוני?',a:['כי זה היום שבו סימור מחליט לשים קץ לחייו','כי באותו יום ירד גשם','כי לא היו דגים','כי סיביל טבעה'],e:'וגם to go bananas = להשתגע, איך שהעולם הצהוב רואה אותו.'},
+{q:'מה קורה בשיחה במעלית?',a:['סימור מתעמת עם אישה ואומר שיש לו "רגליים נורמליות"','סימור מתוודה בפני מוריאל','סיביל ואמה רבות','סימור מנגן בפסנתר'],e:'הרגליים = יציבות ועמידה על הקרקע: ניסיון להגיד "אני נורמלי".'}
+],
+bagrut:{q:'הסבירו את מוטיב הצבע (צהוב וכחול) בסיפור ואת תרומתו להבנת דמותו של סימור.',pts:[`צהוב: שמש, מלון, חול, מוריאל, שמן שיזוף, בגד הים של סיביל, דגי הבננה. עולם חיצוני, חומרני ושטחי.`,`כחול: ים, חדר האוקיאנוס והפסנתר, ספרי שירה, שרון ליפשיץ, הילדות. עולם פנימי, רוחני ותמים.`,`סימור "רואה" כחול בבגד הים הצהוב של סיביל: הוא מחפש את העולם הכחול גם במקום שאין בו.`,`תרומה: ההתבגרות היא מעבר לעולם הצהוב, וסימור לא יכול לשמור על עולמו. התחושה שאין מקום לעולמו הפנימי מובילה לסוף הטרגי.`]}
+},
+{id:'christmas',kind:'סיפור',title:'חג מולד אחד',author:'טרומן קפוטה',era:'סיפור אמריקני עם יסודות אוטוביוגרפיים',color:'#0E6C64',gameName:'שמונה מתנות',
+tldr:`באדי, ילד שגדל אצל בת דודה מבוגרת ואוהבת באלבמה, נשלח לחג המולד אצל אבא שהוא כמעט לא מכיר בניו אורלינס. האבא מנסה לקנות את אהבתו במתנות, באדי מנצל את זה ומגלה שאין סנטה קלאוס. ובסוף, גלויה קטנה אחת מתבררת כמתנה הכי חשובה.`,
+must:[`<b>מספר גיבור בדיעבד:</b> באדי מספר בגוף ראשון. שתי נקודות מבט: הילד (תמים) והמבוגר (מבין ורואה את התמונה הרחבה). ולכן גם פבולה מול סוז׳ט.`,
+`<b>שני עולמות:</b> אלבמה ומיס סוק (כפרי, צנוע, חם, אמונה בסנטה ובאלוהים) מול ניו אורלינס והאב (עירוני, חומרני, נהנתני).`,
+`<b>הקונפליקט:</b> באדי רוצה להישאר בעולם הילדות. האב אומר "אין סנטה קלאוס, אין אלוהים". מיס סוק מרככת: כולנו יכולים להיות סנטה, לכל אחד יש תפקיד של נתינה.`,
+`<b>מוטיבים:</b> שלג (תום הילדות והאמונה), נעליים (נוחות באלבמה מול לחץ בניו אורלינס), האווירון (המתנה המוגזמת), השירים של האם.`,
+`<b>הסיום:</b> באדי שולח גלויה "אני אוהב אותך". קפיצה של 40 שנה: האב שמר אותה בכספת עד מותו. המתנה האמיתית: הצהרת אהבה.`],
+sections:[
+{h:'העלילה',html:`<p>באדי, בן 7 בשנות ה-30, גדל באלבמה אצל קרובי משפחה, ובעיקר אצל בת דודתו המבוגרת מיס סוק. הוריו נפרדו כשהיה קטן. ערב חג מולד אחד הוא נשלח לבד לבקר את אביו בניו אורלינס. מיס סוק משכנעת אותו (אולי אפילו יירד שלג).</p><p>האב מקסים, מוקף נשים, לוקח אותו למסיבות. באדי לא נהנה: נעליים צמודות, אוכל לא מוכר, אין שלג. בלילה הוא מגלה שהאב הוא ש"עושה" את סנטה, והאכזבה מצטרפת לכל השאר. הוא מבין שאביו רוצה מאוד את אהבתו, ו"סוחט" ממנו מתנה מוגזמת: אווירון מחלון ראווה שאפשר לשבת בו ולדווש.</p><p>בפרידה האב שיכור ומתחנן: "תגיד שאתה אוהב אותי". באדי לא עונה. בבית הוא מספר לסוק שאין אלוהים ואין סנטה, והיא מסבירה לו את הדבר אחרת. באדי שולח לאביו גלויה ובה כתב שהוא אוהב אותו. 40 שנה אחר כך: אחרי מות האב מתברר שהוא שמר את הגלויה בכספת.</p>`},
+{h:'מבנה הסיפור',html:`<div class="tablewrap"><table><tr><th>שלב</th><th>מה יש בו</th></tr><tr><td>אקספוזיציה</td><td>באדי בן 7, שנות ה-30, אלבמה וניו אורלינס. חיים כפריים, צנועים וחמים, אמונה בסנטה ובאלוהים.</td></tr><tr><td>סיבוך</td><td>עולם הילדות התמים מול עולם האב: שקרים, צביעות, תפיסה חומרנית. האב מבטל את הקיום של סנטה ואלוהים.</td></tr><tr><td>התרה</td><td>הקונפליקט בין באדי לאביו נפתר: באדי מתחיל להתבגר ונכנס לעולם המבוגרים בצורה מרוככת, בעזרת מיס סוק.</td></tr></table></div>`},
+{h:'הדמויות',html:`<div class="cols"><div><span class="chip">מיס סוק</span><p>בת דודה מבוגרת, תמימה, פשוטה, חמה ואוהבת. מספרת אגדות וסיפורים, מאמינה באל. מגלמת את עולם הבית, ומלמדת את באדי חסד ונדיבות.</p></div><div><span class="chip">האב</span><p>נאה ומקסים, קשר עם אלמנות עשירות ומבוגרות, חי חיי נהנתנות. מנסה לקנות אהבה בכסף. בסוף חושף חולשה: מתחנן לשמוע "אני אוהב אותך".</p></div><div><span class="chip">אמו של באדי</span><p>נישאה צעירה מאוד ועזבה. המספר המבוגר מספר שבהמשך חייה התאבדה. מתוארת דרך השירים שאהבה, שירים על בדידות וחיפוש אהבה.</p></div></div>`},
+{h:'משמעות הכותרת',html:`<p>חג המולד = לידה חדשה. באדי "נולד מחדש" כילד מבוגר יותר: תהליך של חניכה והתבגרות. וגם החג של המתנות: המתנה שהאב רצה יותר מכל היא לא חפץ, אלא הצהרת אהבה.</p>`}
+],
+quiz:[
+{q:'מי המספר בסיפור?',a:['באדי, מספר גיבור שמספר בדיעבד','מיס סוק','מספר כל-יודע','האב'],e:'שילוב של נקודת מבט ילדית ומבוגרת (רטרוספקטיבה).'},
+{q:'מה מייצגת מיס סוק?',a:['עולם של תום, אמונה, צניעות וחום','עולם חומרני ועירוני','את החברה הגבוהה','את בית הספר'],e:'היא היחידה שבאמת מגדלת את באדי באהבה.'},
+{q:'איזו מתנה באדי "סוחט" מאביו?',a:['אווירון גדול מחלון ראווה שאפשר לשבת בו ולדווש','אופניים','כלב','שעון זהב'],e:'הוא מבין שאביו רוצה את אהבתו ומנצל זאת.'},
+{q:'מה מסמל השלג?',a:['את עולם הילדות, התום והאמונה','את הקור של האב','את העושר','את המוות'],e:'בניו אורלינס אין שלג, וסוק מבטיחה ש"אולי יירד".'},
+{q:'מה מיס סוק מסבירה לבאדי על סנטה קלאוס?',a:['כולנו יכולים להיות סנטה: לכל אחד תפקיד של נתינה','שסנטה מת','שהאב צדק','שאסור לדבר על זה'],e:'היא לא מבטלת את דברי האב ולא את האמונה: היא משלבת בין העולמות.'},
+{q:'מה מתגלה בקפיצה של 40 שנה בסוף?',a:['האב שמר את הגלויה של באדי בכספת','באדי הפך לטייס','מיס סוק עברה לניו אורלינס','האווירון נמכר'],e:'הגלויה הייתה המתנה הכי חשובה שקיבל.'},
+{q:'מה המשמעות של "חג המולד" בכותרת?',a:['לידה חדשה: התבגרות של באדי והבנה חדשה','רק תאריך העלילה','חג של קניות','סמל לאב'],e:'תהליך החניכה שבסופו באדי בוחר לעשות מעשה של אהבה.'}
+],
+bagrut:{q:'"חג מולד אחד" הוא סיפור חניכה. הסבירו את תהליך ההתבגרות של באדי.',pts:[`בהתחלה: ילד תמים שמאמין בסנטה ובאלוהים, חי בעולמה החם והפשוט של מיס סוק באלבמה.`,`הסיבוך: עולם האב (חומרני, נהנתני). באדי מנצל את רצון האב באהבתו (האווירון) ומגלה שאין סנטה.`,`העזרה: מיס סוק לא מבטלת את האמונה ולא את המציאות. "כולנו יכולים להיות סנטה": המשמעות היא נתינה.`,`הבחירה: באדי שולח לאביו גלויה "אני אוהב אותך", מעשה של חסד ונדיבות. 40 שנה אחר כך מתברר שזו המתנה שהאב שמר כל חייו.`]}
+},
+{id:'antigone',kind:'מחזה',title:'אנטיגונה',author:'סופוקלס',era:'טרגדיה יוונית · הוצגה לראשונה בסביבות 442 לפנה"ס',color:'#8A5A12',gameName:'חוק מול חוק',isNew:true,
+tldr:`שני אחים הרגו זה את זה במלחמה על תבי. המלך החדש, קריאון, קובע: את המגן קוברים בכבוד, ואת "הבוגד" פוליניקס משאירים לכלבים ולעופות. אחותו אנטיגונה קוברת אותו בכל זאת, כי כך מצווים האלים. אף אחד מהשניים לא מוכן לוותר, ובסוף קריאון מבין את טעותו מאוחר מדי: אנטיגונה, בנו היימון ואשתו מתים.`,
+must:[`<b>הקונפליקט המרכזי:</b> חוק האלים (קבורת המת, נאמנות למשפחה) שמייצגת אנטיגונה, מול חוק המלך (טובת המדינה, ציות לשליט) שמייצג קריאון.`,
+`<b>משפחה:</b> אנטיגונה, איסמנה, פוליניקס ואטאוקלס הם ילדי אדיפוס. קריאון הוא <b>דודם</b>, ולכן פוליניקס הוא <b>אחיינו</b>. היימון הוא <b>בנו</b> של קריאון וארוסה של אנטיגונה, ואורידיקה היא אשתו.`,
+`<b>היבריס:</b> גאווה מופרזת. שני הגיבורים חוטאים בה: קריאון מעמיד את החוק שלו מעל האלים ולא מקשיב לאיש, ואנטיגונה מתעקשת ואף משווה את עצמה לאלה (ניובה).`,
+`<b>שלושה עימותים של קריאון:</b> עם אנטיגונה (מערכה 2), עם בנו היימון (מערכה 3), ועם הנביא העיוור טירסיאס (מערכה 5). בכל אחד הוא מתבצר עוד יותר.`,
+`<b>מבנה הטרגדיה לפי דורותיאה קרוק:</b> מעשה מביש ← סבל ← ידיעה ← אישור מחדש של הערכים. קריאון מבין, אבל אי אפשר להחזיר את המתים.`],
+sections:[
+{h:'רקע: משפחת אדיפוס',html:`<p>המחזה הוא החלק האחרון בסיפור משפחת אדיפוס, מלך תבי. אחרי נפילתו של אדיפוס, שני בניו נלחמו על השלטון. <b>פוליניקס</b> הביא צבא זר (מארגוס) נגד העיר, <b>אטאוקלס</b> הגן עליה, ושניהם נהרגו זה בידי זה. דודם <b>קריאון</b> עלה לשלטון.</p><p class="note">"אנטיגונה" נכתבה לפני "אדיפוס המלך", אף שהעלילה שלה מתרחשת אחריו.</p>`},
+{h:'העלילה לפי שלבים',html:`<div class="tablewrap"><table><tr><th>שלב</th><th>מה קורה</th><th>מה חשוב לזכור</th></tr>
+<tr><td>פרולוג</td><td>אנטיגונה מספרת לאיסמנה על הצו ומבקשת עזרה בקבורה. איסמנה מסרבת: הן נשים חלשות מול המלך.</td><td>אקספוזיציה. איסמנה היא דמות ניגוד שמבליטה את הקיצוניות של אנטיגונה.</td></tr>
+<tr><td>מערכה 1</td><td>נאום ההכתרה של קריאון: טובת העיר מעל הכול. זקיף מודיע שמישהו פיזר עפר על הגופה. קריאון חושד בשוחד ומאיים על הזקיף.</td><td>קריאון מציג את עצמו כמלך אחראי, וחושף מהר מאוד חשדנות וזעם.</td></tr>
+<tr><td>מערכה 2</td><td>אנטיגונה נתפסת בקבורה השנייה. היא לא מכחישה: צו של אדם לא יכול לגבור על חוקי האלים. "לא לשנאה נוצרתי אלא לאהבה". קריאון דן אותה למוות.</td><td>העימות המרכזי. שני צדדים קיצוניים שאף אחד מהם לא מתפשר.</td></tr>
+<tr><td>מערכה 3</td><td>היימון מנסה לשכנע את אביו בנימוס, ומספר שהעם תומך באנטיגונה. הוויכוח מחריף, והיימון יוצא ואומר שמותה יביא מוות נוסף. קריאון מחליט לכלוא אותה במערה.</td><td>הקונפליקט נכנס למשפחה של קריאון עצמו. רמז מטרים לסוף.</td></tr>
+<tr><td>מערכה 4</td><td>אנטיגונה מובלת למערה ומקוננת על מותה, בלי חתונה ובלי ילדים. היא משווה את עצמה לניובה.</td><td>הסבל של אנטיגונה. המקהלה רואה גם את גאוותה.</td></tr>
+<tr><td>מערכה 5</td><td>טירסיאס מספר שהאלים דוחים את הקורבנות, ומזהיר את קריאון. קריאון מאשים אותו שהוא רוצה כסף. טירסיאס מנבא שבן מבשרו ימות. קריאון נבהל ומשנה את דעתו.</td><td>המפנה. העיוור הוא היחיד שרואה את האמת.</td></tr>
+<tr><td>אקסודוס</td><td>קריאון קובר קודם את פוליניקס ורק אז הולך למערה. אנטיגונה כבר תלתה את עצמה. היימון מנסה לתקוף את אביו ומתאבד. אורידיקה שומעת ומתאבדת. קריאון נשאר שבור.</td><td>הקטסטרופה, והמקהלה מסכמת: התבונה היא תנאי לאושר.</td></tr></table></div>`},
+{h:'הדמויות',html:`<div class="cols"><div><span class="chip">אנטיגונה</span><p>אמיצה, נאמנה למשפחה ולאלים, עקשנית וגאה. לא מוכנה להתפשר ולא מנצלת את פתחי המילוט שקריאון נותן לה. גם היא חוטאת בהיבריס.</p></div><div><span class="chip">קריאון</span><p>מלך חדש שרוצה לייצב עיר אחרי מלחמה. חושב שהוא פועל לטובת העם, אבל מתבצר בגאווה, חושד בכולם ולא מקשיב. בסוף מבין ונשבר.</p></div><div><span class="chip">איסמנה</span><p>מתונה, מפחדת, מצייתת. בפרולוג מסרבת לעזור, ואחר כך מוכנה למות עם אחותה. אנטיגונה דוחה אותה.</p></div><div><span class="chip">היימון</span><p>בנו של קריאון וארוסה של אנטיגונה. מדבר בתבונה, קול העם. נוהג בבגרות רבה יותר מאביו.</p></div><div><span class="chip">טירסיאס</span><p>הנביא העיוור. אירוניה: הוא רואה את האמת, והמלך הרואה עיוור לה. הנבואה שלו מביאה את המפנה.</p></div><div><span class="chip">המקהלה</span><p>זקני תבי. מגיבה, מייעצת, מתווכת בין הדמויות לקהל, ומבטאת בסוף את מוסר ההשכל.</p></div></div>`},
+{h:'קריאון: דמות מורכבת',html:`<div class="tablewrap"><table><tr><th>ציר</th><th>צד אחד</th><th>צד שני</th></tr>
+<tr><td>כוח מול חולשה</td><td>מלך חזק שמאיים על הזקיף ודן למוות</td><td>מפחד להיראות חלש מול אישה ומול בנו. בסוף נבהל מטירסיאס ונשבר</td></tr>
+<tr><td>עריצות מול משפחתיות</td><td>מעניש את אחייניתו, ארוסת בנו, ומאשים את בנו בבגידה</td><td>מחליט לא להוציא אותה להורג בעצמו. בסוף מחזיק את גופת בנו ומבין מה הרס</td></tr>
+<tr><td>טובת עצמו מול טובת העם</td><td>בנאום ההכתרה: ביטחון העיר מעל הכול</td><td>מול היימון: "העיר שייכת למלך". דואג לכבוד שלו ולא לרחשי העם</td></tr></table></div>`},
+{h:'יסודות הטרגדיה היוונית',html:`<ul><li><b>אריסטו:</b> הטרגדיה מעוררת בקהל <b>פחד וחמלה</b>, ומביאה ל<b>קתרזיס</b> (זיכוך רגשות).</li><li><b>שלוש האחדויות:</b> מקום (שער הארמון בתבי), זמן (יממה אחת בערך), עלילה (קו עלילה אחד).</li><li><b>אירוניה טרגית:</b> הקהל יודע או מבין יותר מהדמות. למשל, קריאון מבין את דברי היימון כאיום עליו, והצופה מבין שהיימון מדבר על עצמו.</li><li><b>דורותיאה קרוק:</b> מעשה מביש (הצו; הקבורה בניגוד לצו) ← סבל ← ידיעה (קריאון מבין) ← אישור מחדש של הערכים (חוקי האלים עליונים).</li></ul>`},
+{h:'רגע לפני שממשיכים',html:`<p class="support">סוף המחזה עוסק בהתאבדויות. אם הנושא מעורר אצלכם משהו, אפשר לפנות ליועצת או לער"ן בטלפון 1201 (גם בצ׳אט באתר ער"ן).</p>`}
+],
+quiz:[
+{q:'מהו הקונפליקט המרכזי במחזה?',a:['חוק האלים (אנטיגונה) מול חוק המלך (קריאון)','אנטיגונה מול איסמנה על ירושה','תבי מול ארגוס על אדמה','היימון מול אורידיקה'],e:'האם לקבור את המת לפי חוקי האלים, או לציית לצו של המלך.'},
+{q:'מה הקשר המשפחתי בין קריאון לפוליניקס?',a:['פוליניקס הוא אחיינו','פוליניקס הוא בנו','פוליניקס הוא אחיו','אין ביניהם קשר'],e:'קריאון הוא דודם של ילדי אדיפוס. הבן שלו הוא היימון.'},
+{q:'מה קובע הצו של קריאון?',a:['אסור לקבור את פוליניקס, ומי שיפר אותו ימות','אסור לקבור את אטאוקלס','חובה לקבור את כל המתים מיד','אסור לזרים להיכנס לעיר'],e:'אטאוקלס נקבר בכבוד, ופוליניקס נחשב בוגד.'},
+{q:'מהו היבריס?',a:['גאווה מופרזת: אדם שמציב את עצמו מעל גבולותיו ומעל האלים','חרטה מאוחרת','פחד מהאלים','שיר של המקהלה'],e:'החטא שמוביל את הגיבור הטרגי לנפילה.'},
+{q:'במה גם אנטיגונה חוטאת בהיבריס?',a:['בעקשנות ובגאווה, ובהשוואת עצמה לאלה ניובה','בבגידה בעיר','בכך שהיא משקרת לקריאון','היא לא חוטאת כלל'],e:'המקהלה רואה בדבריה גאווה. לכן גם היא גיבורה טרגית.'},
+{q:'מה תפקידה של איסמנה בפרולוג?',a:['דמות ניגוד: מתונה ומפחדת, ומבליטה את הקיצוניות של אנטיגונה','מלשינה לקריאון','קוברת את פוליניקס לבד','אין לה תפקיד'],e:'שתי אחיות באותו מצב שבוחרות אחרת.'},
+{q:'מה טוען היימון מול אביו?',a:['העם תומך באנטיגונה בסתר, ושליט נבון יודע להקשיב ולשנות דעה','שאנטיגונה אשמה ומגיע לה עונש','שצריך להעניש גם את איסמנה','שהוא רוצה למלוך במקום אביו'],e:'הוא פותח בנימוס ובכבוד, ורק בהמשך הוויכוח מחריף.'},
+{q:'מה מבשר טירסיאס לקריאון?',a:['שהאלים כועסים, ושבן מבשרו ימות כעונש','שינצח במלחמה הבאה','שאנטיגונה ברחה מהמערה','שהעם ימליך אותו שוב'],e:'הנבואה היא המפנה: אחריה קריאון משנה את דעתו.'},
+{q:'במה מאשים קריאון את טירסיאס?',a:['שהוא רוצה כסף (שוחד)','שהוא משקר כי הוא עיוור','שהוא בוגד בתבי','שהוא מאוהב באנטיגונה'],e:'אותה האשמה הופנתה קודם לזקיף: קריאון חושד בכולם.'},
+{q:'מה הטעות של קריאון כשהוא כבר מתחרט?',a:['קובר קודם את פוליניקס, ורק אחר כך הולך לשחרר את אנטיגונה','בורח מהעיר','מסרב לשחרר אותה','הורג את טירסיאס'],e:'כשהוא מגיע למערה, אנטיגונה כבר מתה.'},
+{q:'מה סדר המיתות בסוף המחזה?',a:['אנטיגונה, היימון, אורידיקה','אורידיקה, היימון, אנטיגונה','היימון, אנטיגונה, קריאון','קריאון, היימון, אנטיגונה'],e:'אנטיגונה תולה את עצמה, היימון מתאבד לידה, ואורידיקה מתאבדת כששומעת על מות בנה.'},
+{q:'מהי האירוניה בכך שטירסיאס עיוור?',a:['העיוור רואה את האמת, והמלך הרואה עיוור לה','אין בזה אירוניה','טירסיאס רק מעמיד פנים','הוא רואה בעין אחת'],e:'עיוורון פיזי מול עיוורון רוחני.'},
+{q:'מהם שלבי הטרגדיה לפי דורותיאה קרוק?',a:['מעשה מביש, סבל, ידיעה, אישור מחדש של הערכים','פתיחה, שיא, סוף','לידה, חיים, מוות','חטא, עונש, סליחה'],e:'אצל קריאון: הצו, האסונות, ההבנה, והחזרה לחוקי האלים.'},
+{q:'מהו קתרזיס?',a:['זיכוך הרגשות של הצופה דרך פחד וחמלה','שיר הסיום של המקהלה','מות הגיבור','המקום שבו מתרחש המחזה'],e:'מושג של אריסטו: הצופה חווה פחד וחמלה ויוצא "מזוכך".'}
+],
+bagrut:{real:'בגרות חורף תש"ף 2020, שאלון 8281, שאלה 6',q:'תארו את הדמות המורכבת של קראון. בתשובתכם כתבו על מאפיינים של דמותו, למשל: חולשה לעומת כוח, עריצות שלטונית לעומת משפחתיות, קראון המלך שרוצה בטובת עצמו לעומת קראון הרוצה בטובת עמו. הסבירו והדגימו את דבריכם.',pts:[`כוח מול חולשה: מאיים על הזקיף, דן את אנטיגונה למוות. אבל הכוח מסתיר פחד להיראות חלש מול אישה ומול בנו, ובסוף הוא נבהל מטירסיאס ונשבר אחרי מות בנו ואשתו.`,`עריצות מול משפחתיות: מעניש את אחייניתו, ארוסת בנו, ומאשים את היימון בבגידה. ובכל זאת מחליט לא להוציא אותה להורג בעצמו, ובסוף מבין שהעריצות הרסה את המשפחה שלו.`,`טובת עצמו מול טובת העם: בנאום ההכתרה ביטחון העיר מעל הכול. מול היימון הוא אומר שהעיר שייכת למלך, ומול טירסיאס מאשים בשוחד: דואג לכבודו ולא לעם.`,`היבריס: מעמיד את חוקו מעל האלים, קובר את החיה ומשאיר את המת בלי קבורה. רק אחרי הנבואה משנה את דעתו, מאוחר מדי. המורכבות הזאת היא מה שהופך אותו לגיבור טרגי ולא לנבל.`]}
+}
+];
+
+/* שאלות נוספות לכל יצירה */
+const EXTRA={
+yeshena:[
+{q:'מה תפקיד החרוז המבריח "רו"?',a:['מאחד את השיר ומדגיש פעלים של התנערות ונהירה','יוצר את האקרוסטיכון','מראה שהשיר נכתב בעברית מודרנית','אין לו תפקיד'],e:'ננערו, שחרו, יתנערו, יסערו, נהרו: הצליל חוזר בסוף כל בית.'},
+{q:'מה המשמעות הכפולה של "נהרו" בסוף השיר?',a:['זרמו בהמוניהם, וגם זרחו והאירו','שתו מים, וגם נחו','ברחו, וגם נעלמו','שרו, וגם רקדו'],e:'הנשמות זורמות אל ה׳ כמו נהר, ומוארות באורו.'},
+{q:'מה מבטא ריבוי הציוויים (קומי, צאי, ראי, דאי)?',a:['דחיפות: הדובר מדרבן את הנשמה לפעול עכשיו','שהדובר כועס על אלוהים','שהנשמה כבר ערה','תיאור של נוף'],e:'הטון נוזף, אבל מאמין שהנשמה יכולה להתעורר.'},
+{q:'מה הם "דלת" ו"סוגר"?',a:['שני חצאי הבית בשירת ימי הביניים','שני בתים רצופים','הפתיחה והסיום של השיר','שמות של פיוטים'],e:'הדלת היא החצי הראשון, והסוגר החצי השני שבו נמצא החרוז המבריח.'}],
+ithaca:[
+{q:'מה מסמלות הסחורות בבית 2 (פנינים, ענבר, בשמים)?',a:['את העושר החווייתי והחושי שצוברים בדרך','את הכסף שאודיסאוס הרוויח','מתנות לפנלופה','את השלל מטרויה'],e:'דימויים חושיים: ראייה, מגע, ריח. העושר הוא החוויה.'},
+{q:'למה הדובר ממליץ להגיע לאיתקה זקן?',a:['כדי שהמסע יהיה ארוך ויספיק לצבור ניסיון ועושר פנימי','כי באיתקה מכבדים זקנים','כי הים מסוכן לצעירים','כדי לרשת את הכתר'],e:'"אל לך להחיש": עדיף מסע ארוך.'},
+{q:'מה מבטאת הפנייה בגוף שני ("אתה")?',a:['השיר פונה לכל קורא, והמסר הופך אישי ואוניברסלי','השיר פונה רק לאודיסאוס','זו טעות תרגום','השיר פונה לאלים'],e:'כל קורא יכול לראות את עצמו כנוסע.'},
+{q:'"ללמד, ללמד מאלה היודעים": איזה אמצעי?',a:['חזרה (הכפלה) שמדגישה את חשיבות הלמידה','אקרוסטיכון','צימוד','חרוז מבריח'],e:'חזרה בתוך אותה שורה. ראו את ההערה בתכל׳ס על ההבדל מאנאפורה.'}],
+zemer:[
+{q:'מה מבטאת המילה "אולי" בבית ג?',a:['אי ודאות: גם המוות וגם הפגישה לא בטוחים','ביטחון מלא','כעס','שמחה'],e:'אפילו לגבי הסוף היא לא בטוחה.'},
+{q:'מה משמעות "ומעל לזמן מצווה ברכה"?',a:['הקול שולח ברכה שעוברת את גבולות הזמן: תקווה','הקול מסרב לברך','הזמן מצווה לשכוח','ברכה בבית הכנסת'],e:'סיום בית א: תקווה, אבל בצורת שאלה.'},
+{q:'"מבקש אדם, אך כושלות רגליו" מבטא:',a:['את חוסר היכולת של האדם להשיג את מה שאבד','שהאדם עייף מהליכה','שהדרכים משובשות','שהאדם מצליח בסוף'],e:'חלק מהאמירה הכללית בבית ב.'},
+{q:'האם השיר אופטימי או פסימי?',a:['גם וגם: תקווה מהולה בפרידה ובקרבת מוות','אופטימי לגמרי','פסימי לגמרי','אין בו רגש'],e:'כך כדאי לענות גם בבגרות, עם דוגמה לכל צד.'}],
+lehashir:[
+{q:'מה מבטאים הגזע והעלים לעומת השורשים?',a:['את הגלוי לעומת הנסתר באדם','קיץ לעומת חורף','עושר לעומת עוני','ילדות לעומת זקנה'],e:'יש באדם חלק שנראה וחלק שנשאר בחושך.'},
+{q:'מה תפקיד הדוגמה של אלוהים בבית 2?',a:['אפילו הבורא לא חושף הכול, אז גם האדם לא צריך','להראות שאלוהים לא קיים','להראות שהשמים ריקים','לבקר את הדת'],e:'זו האנלוגיה השנייה, והיא "מלמעלה".'},
+{q:'איך אפשר לקרוא את השיר כארס-פואטי?',a:['שיר טוב משאיר משהו לא מפורש לקורא, כמו שורשים בחושך','השיר מתאר בית דפוס','השיר מתאר שיעור ספרות','אי אפשר לקרוא אותו כך'],e:'קריאה אפשרית, לא חובה.'},
+{q:'איזה כיוון במרחב יש בשיר?',a:['למטה (שורשים), למעלה (יקומים), ובאמצע האדם','מזרח ומערב','מבחוץ פנימה','מהעבר לעתיד'],e:'האדם עומד בין שני העולמות שהודגמו.'}],
+adonit:[
+{q:'מה מרמז השם הילני?',a:['להלנה היפה, שבגללה נחרבה טרויה: יופי הרסני','שם עברי נפוץ','שם של אלה רומית','שם של עיר'],e:'היופי והפיתוי שמובילים לחורבן.'},
+{q:'מה עונה האדונית כשיוסף שואל מה היא אוכלת?',a:['"דם אנשים אני שותה ובשר אדם אני אוכלת"','שהיא צמה','שהיא אוכלת רק פירות','היא מסרבת לענות'],e:'היא אומרת את האמת, והוא חושב שהיא צוחקת. אירוניה.'},
+{q:'למה הגופה מונחת בארון על הגג?',a:['האדמה קפואה, והעופות אוכלים אותה: מי שאכלה בשר אדם נאכלת','כי זה מנהג נוצרי','כדי להסתיר אותה','כי יוסף רצה לחזור אליה'],e:'גם זה חלק מהפואנטה האירונית.'},
+{q:'איך משתנה יוסף לאורך הסיפור?',a:['אקטיבי, אחר כך פסיבי, ומקריאת שמע שוב אקטיבי','נשאר אותו דבר','רק פסיבי','רק אקטיבי'],e:'בזמן ההתבוללות הוא מאבד את הייחוד שלו.'}],
+ivveret:[
+{q:'מה השקר של האם על הבעל?',a:['אלמן בן 30 בלי ילדים, סוחר טבק עם בית מרווח','שהוא רב מפורסם','שהוא עשיר מאמריקה','שהוא עיוור כמוה'],e:'כל פרט מתגלה כשקר.'},
+{q:'מה הרגע היחיד שבו חנה מתקוממת פיזית?',a:['מסרבת למסור את גופת בתה לקברן','בורחת מהבית','מכה את הבעל','שורפת את הבית'],e:'ההתקוממות נכשלת: כשהיא מתעוררת, הגופה כבר נלקחה.'},
+{q:'מה מסמלת הדממה בסיפור?',a:['בדידות, סודיות ואווירת מוות','שלווה ואושר','שינה טובה','שחנה חירשת'],e:'והיא נשברת רק בשריקה של חנה בסוף.'},
+{q:'למה ישראל מתואר רק מבחוץ?',a:['כי הסיפור מסופר דרך מה שחנה שומעת ומרגישה','כי המספר לא אוהב אותו','כי הוא לא חשוב לעלילה','כי הוא מת באמצע'],e:'נקודת התצפית צמודה לחנה.'}],
+banana:[
+{q:'מה המוטו של הסיפור?',a:['קואן זן: מהו הצליל של מחיאת כף אחת?','פסוק מהתנ"ך','שורה משיר של רילקה','אין מוטו'],e:'תקשורת שבה רק צד אחד "מוחא כף".'},
+{q:'מה מבטא סיפור הילד והנמרים?',a:['את היחיד החריג מול הרבים שמאיימים עליו','שילדים אוהבים חיות','את הקרקס','את הילדות של מוריאל'],e:'סימור מזדהה עם הנרדף.'},
+{q:'למה סימור מדבר באמת רק עם סיביל?',a:['ילדה תמימה, שעוד שייכת לעולם הכחול','כי היא קרובת משפחה','כי היא שואלת על המלחמה','כי מוריאל ביקשה'],e:'עם המבוגרים אין לו שפה משותפת.'},
+{q:'מה מלמד היחס של מוריאל לספר השירה?',a:['היא שכחה את הספר ששלח לה: היא לא מבינה את עולמו','היא כתבה אותו','היא תרגמה אותו','היא קראה אותו לאמה'],e:'סימן לנתק ביניהם.'}],
+christmas:[
+{q:'מה מבטא מוטיב הנעליים?',a:['חופש ונוחות באלבמה מול לחץ ואי-נוחות בעיר','עושר המשפחה','אהבה לספורט','פחד מהחושך'],e:'בבית הוא יחף, בניו אורלינס הנעליים לוחצות.'},
+{q:'מהן שתי נקודות המבט של המספר?',a:['הילד התמים והמבוגר שמבין בדיעבד','האב ומיס סוק','אלבמה וניו אורלינס','סנטה והאב'],e:'מספר גיבור שמספר על עצמו כילד.'},
+{q:'מה באדי מגלה בלילה בבית האב?',a:['שהאב הוא ששם את המתנות: אין סנטה','שהאב עני','שיש לו אח','שמיס סוק הגיעה'],e:'האכזבה מצטרפת לכל השאר.'},
+{q:'מה מלמדים השירים של האם?',a:['בדידות וחיפוש אהבה, שמהדהדים את הסיפור','שהיא הייתה זמרת מפורסמת','שמחה וחג','אמונה דתית'],e:'דרכם מתוארת האם, שאינה נוכחת.'}]
+};
+W.forEach(w=>{if(EXTRA[w.id])w.quiz.push(...EXTRA[w.id]);w.quiz.forEach(q=>{q.c=0})});
+const POEM_YESHENA=[
+['יְשֵנָה בְחֵיק יַלְדוּת לְמָתַי תִּשְכְּבִי?','דְּעִי כִּי נְעוּרִים כַּנְּעֹרֶת נִנְעֲרוּ!'],
+['הֲלָעַד יְמֵי הַשַחֲרוּת? קוּמִי צְאִי,','רְאִי מַלְאֲכֵי שֵיבָה בּמוּסָר שִׁחֲרוּ,'],
+['וְהִתְנַעֲרִי מִן הַזְמָן, כַּצִפֳרִים','אֲשֶׁר מֵרְסִיסֵי לַיְלָה יִתְנַעֲרוּ;'],
+['דְּאִי כַדְרוֹר לִמְצוֹא דְרוֹר מִמַּעֲלֵך','וּמִתֹּלְדוֹת יָמִים כְּיַמִּים יִסְעֲרוּ,'],
+['הֲיִי אַחֲרֵי מַלְכֵּך מְרַדֶּפֶת, בְּסוֹד','נְשָׁמוֹת אֲשֶׁר אֶל טוּב יְיָ נָהֲרוּ!']];
+const GLOSS={'כַּנְּעֹרֶת':'נעורת: סיבי פשתן מיותרים שעפים ברוח','נִנְעֲרוּ':'הושלכו מעלייך','הַשַחֲרוּת':'ימי השחרות: הצעירות, כשהשיער עוד שחור','שֵיבָה':'מלאכי שיבה: שערות לבנות','שִׁחֲרוּ':'באו לקראת, קידמו','הַזְמָן':'הבלי הזמן, חטאי העולם הזה','מֵרְסִיסֵי':'רסיסי לילה: טל','מִמַּעֲלֵך':'מחטאייך','וּמִתֹּלְדוֹת':'תולדות ימים: ההיסטוריה, מה שקרה עד עכשיו','מַלְכֵּך':'אלוהייך','בְּסוֹד':'בחברת','נָהֲרוּ':'זרמו בהמוניהם, וגם: זרחו, האירו'};
+function poemHTML(hl=[]){
+  const strip=x=>x.replace(/[?!,;.:]+$/,'');
+  return '<div class="poem">'+POEM_YESHENA.map(row=>'<div class="row">'+row.map((h,hi)=>{
+    const ws=h.split(' ');const on=ws.map(()=>false);
+    hl.forEach(p=>{const pw=p.split(' ').map(strip);for(let s=0;s+pw.length<=ws.length;s++){if(pw.every((x,j)=>strip(ws[s+j])===x))for(let j=0;j<pw.length;j++)on[s+j]=true}});
+    const parts=ws.map((wd,k)=>{const core=strip(wd),tail=wd.slice(core.length);let html;
+      if(hi===0&&k===0){const m=core.match(/^([א-ת][֑-ׇ]*)(.*)$/);html='<span class="first">'+m[1]+'</span>'+esc(m[2])}
+      else html=esc(core);
+      if(GLOSS[core])html=`<span class="gloss" title="${esc(GLOSS[core])}" tabindex="0">${html}</span>`;
+      return html+esc(tail)});
+    let out='',k=0;while(k<parts.length){if(on[k]){let run=[];while(k<parts.length&&on[k])run.push(parts[k++]);out+='<mark>'+run.join(' ')+'</mark> '}else out+=parts[k++]+' '}
+    return (hi===1?'<span class="sep">/</span>':'')+'<span>'+out.trim()+'</span>'}).join('')+'</div>').join('')+'</div>';
+}
+
+const TERMS=[
+['מטאפורה','תיאור דבר מעולם אחד במילים מעולם אחר, בלי "כמו". "מלאכי שיבה".','שירה'],
+['דימוי','השוואה עם "כ" או "כמו". "נעורים כנעורת ננערו", "דאי כדרור".','שירה'],
+['האנשה','מתן תכונות אנושיות לדומם, צמח או מושג. "העץ אומר", "איתקה העניקה לך".','שירה'],
+['צימוד','מילים דומות בצליל ושונות במשמעות. דרור/דרור, ימים/ימים.','שירה'],
+['שיבוץ','שילוב צירוף מהתנ"ך או ממקורות. "למתי תשכבי" (משלי).','שירה'],
+['ארמז','רמז לטקסט, דמות או אירוע מחוץ ליצירה. "מכאובי הדעת" (קהלת), האודיסאה באיתקה.','שירה'],
+['אנאפורה','חזרה על מילה בתחילת שורות סמוכות. "התשמע קולי" (רחל), "לא..." (טנאי).','שירה'],
+['תקבולת ניגודית','אותו רעיון במילים מנוגדות. "קול קורא בעז, קול בוכה בדמי".','שירה'],
+['שאלה רטורית','שאלה שהתשובה עליה ברורה, ולכן היא בעצם אמירה. "הלעד ימי השחרות?"','שירה'],
+['אקרוסטיכון','האותיות הראשונות יוצרות מילה. י-ה-ו-ד-ה.','שירה'],
+['חרוז מבריח','אותו חרוז בסוף כל הבתים. "רו" בריה"ל.','שירה'],
+['דלת וסוגר','שני חצאי הבית בשירת ימי הביניים.','שירה'],
+['אנלוגיה','הקבלה בין שני דברים כדי להבין רעיון מורכב. אדם/עץ אצל טנאי.','שירה'],
+['ריאליזציה של מטאפורה','מפתחים חלק מהמטאפורה כאילו הוא ממשי. דרכים שנפגשות ונפרדות.','שירה'],
+['ארס-פואטי','שיר שעוסק ביצירה ובכתיבה עצמה.','שירה'],
+['משלב','רמת הלשון: מקראי, ספרותי, מדובר. "והיה כי" באיתקה.','שירה'],
+['מוטיב','פרט (מילה, רעיון, חפץ) שחוזר ויוצר הדגשה. השלג, הדממה, הסכין.','סיפור'],
+['לייטמוטיב','מוטיב מנחה שעובר לאורך כל היצירה. ח.ז.ר אצל עגנון.','סיפור'],
+['סמל','דבר מוחשי שמייצג רעיון מופשט. איתקה = מטרה בחיים.','סיפור'],
+['אלגוריה','סיפור שבו המישור הממשי מסמן מישור רעיוני. האדונית והרוכל.','סיפור'],
+['סיפור פנטסטי','עלילה לא ריאליסטית, טשטוש בין חי ומת, מציאות וחלום. האדונית והרוכל.','סיפור'],
+['פואנטה','גילוי מפתיע בסוף שנותן פירוש חדש לכל הסיפור. העיוורת.','סיפור'],
+['רמז מטרים','פרט מוקדם שמכין את הקורא למה שיקרה. הסכין, השיעול, "מותה יביא מוות נוסף".','סיפור'],
+['נקודת תצפית','מעיני מי מסופר הסיפור. צמודה לחנה העיוורת.','סיפור'],
+['מספר כל-יודע','יודע הכול, גם מה שהדמויות לא יודעות. עגנון.','סיפור'],
+['מספר גיבור','הדמות הראשית מספרת בגוף ראשון. באדי.','סיפור'],
+['פבולה וסוז׳ט','פבולה: האירועים לפי הסדר הכרונולוגי. סוז׳ט: איך הם מסופרים בפועל, עם קפיצות.','סיפור'],
+['אירוניה','פער בין מה שנאמר או נראה לבין המשמעות האמיתית. "יום נפלא" ליום התאבדות.','סיפור'],
+['אקספוזיציה, סיבוך, התרה','פתיחה שמציגה מקום, זמן ודמויות; התפתחות הקונפליקט; פתרונו.','סיפור'],
+['סיום מעגלי','הסוף חוזר לפתיחה. "טען קופתו... והלך לו", איתקה.','סיפור'],
+['טרגדיה יוונית','מחזה על נפילה של גיבור נעלה מהצלחה לאסון, שמעורר בקהל פחד וחמלה. אנטיגונה.','מחזה'],
+['היבריס','גאווה מופרזת: אדם שמציב את עצמו מעל גבולותיו ומעל האלים. קריאון, וגם אנטיגונה.','מחזה'],
+['מעשה מביש','לפי קרוק: המעשה של הגיבור שמפר סדר ומניע את הטרגדיה. הצו של קריאון, הקבורה של אנטיגונה.','מחזה'],
+['סבל, ידיעה, אישור הערכים','שלבי הטרגדיה לפי קרוק אחרי המעשה המביש. קריאון סובל, מבין, וחוקי האלים חוזרים לראש.','מחזה'],
+['קתרזיס','זיכוך הרגשות של הצופה דרך פחד וחמלה (אריסטו).','מחזה'],
+['שלוש האחדויות','מקום, זמן ועלילה אחידים. באנטיגונה: שער הארמון, יממה אחת, קו עלילה אחד.','מחזה'],
+['המקהלה','קבוצה שמגיבה, מייעצת ומתווכת לקהל. באנטיגונה: זקני תבי.','מחזה'],
+['אירוניה טרגית','הצופה מבין יותר מהדמות. קריאון שומע איום, והצופה מבין שהיימון מדבר על מותו.','מחזה'],
+['דמות ניגוד','דמות שמבליטה דמות אחרת בהבדל ביניהן. איסמנה מול אנטיגונה.','מחזה'],
+['דיאלוג ומונולוג','דו-שיח בין דמויות, וחד-שיח של דמות אחת. נאום ההכתרה של קריאון הוא מונולוג.','מחזה']];
+
+const LIGHT=[
+['מטוס ירוק בחלון ראווה','christmas'],['ספר שירה בגרמנית שנשכח','banana'],['אבנים גדולות בדרך החוצה','ivveret'],['סכין ציידים שנמכרה בפתיחה','adonit'],
+['אקרוסטיכון של שם המשורר','yeshena'],['לסטריגונים וקיקלופים','ithaca'],['"נפגשות לדק, נפרדות לעד"','zemer'],['שורשים באפלה','lehashir'],
+['שיעול כבד של "סוחר טבק"','ivveret'],['קריאת שמע ליד פסל נוצרי','adonit'],['"רגליים נורמליות" במעלית','banana'],['גלויה שנשמרה בכספת 40 שנה','christmas'],
+['מלאכי שיבה','yeshena'],['"מכאובי הדעת"','lehashir'],['איתקות ברבים','ithaca'],['"כחכות רחל לדודה"','zemer'],
+['שמשון ודלילה בדברי המספר','adonit'],['קדחת בננות','banana'],['השבועה "ככה אראה בנחמה"','ivveret'],['נעליים צמודות בעיר הגדולה','christmas'],
+['נמלים פיניקיים, ענבר ובשמים','ithaca'],['דרור ציפור, דרור חופש','yeshena'],['"קול בוכה בדמי"','zemer'],['"גם אלוהים מספר..."','lehashir'],
+['נביא עיוור שרואה את האמת','antigone'],['משל העץ שמתכופף בשטפון','antigone'],['"לא לשנאה נוצרתי"','antigone'],['קבורה בעפר דק, פעמיים','antigone'],['ניובה שהפכה לסלע','antigone']];
+
+/* ================= ROUTER / VIEWS ================= */
+const app=$('#app');
+const byId=id=>W.find(w=>w.id===id);
+const N=W.length;
+let tabState={};
+function route(){
+  const h=(location.hash||'').slice(1);
+  if(byId(h)) return renderWork(byId(h));
+  if(h==='exam') return renderExam();
+  if(h==='terms') return renderTerms();
+  if(h==='lightning') return renderLightning();
+  if(h==='about') return renderAbout();
+  renderHub();
+}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+function topbar(){return `<div class="topbar"><a class="brand" href="#">ספרות · ${N} משימות</a><div class="xp" title="נקודות שנצברו במכשיר הזה בלבד"><b>XP</b>${totalXP()}</div></div>`}
+const passed=w=>prog(w.id).game&&prog(w.id).quiz>=Math.ceil(w.quiz.length*0.7);
+
+function renderHub(){
+  document.documentElement.style.setProperty('--w','#2B2D42');
+  const done=W.filter(passed).length;
+  const nq=W.reduce((s,w)=>s+w.quiz.length,0);
+  const kinds=[['שיר','שירים'],['סיפור','סיפורים'],['מחזה','מחזה']];
+  app.innerHTML=topbar()+`<section class="hero"><h1>${N} יצירות.<br><span>${N} משחקים.</span><br>מבחן אחד.</h1>
+  <p>לכל יצירה: <b>תכל'ס</b> (מה חייבים לדעת), <b>משחק</b> שבנוי על היצירה עצמה, <b>בוחן</b> עם הסבר לכל תשובה, ו<b>שאלת בגרות</b> עם הנקודות שבודק מחפש. השלמתם ${done} מתוך ${N}.</p>
+  <div class="trust"><span>${nq} שאלות עם הסבר</span><span>שאלה אמיתית מבגרות 8281</span><span>תיקונים לחומרי הלימוד מסומנים</span><span><a href="#about">איך נבנה האתר</a></span></div></section>
+  ${kinds.map(([k,l])=>`<h2 class="sectiontitle">${l}</h2><div class="grid">${W.filter(w=>w.kind===k).map(tile).join('')}</div>`).join('')}
+  <h2 class="sectiontitle">לפני המבחן</h2><div class="bigbtns">
+  <button class="bigbtn" data-go="exam"><h3>מבחן ניסיון</h3><p>15 שאלות מכל היצירות, בסדר אקראי. שיא אישי: ${store.get('examBest',0)}</p></button>
+  <button class="bigbtn" data-go="lightning"><h3>סבב בזק</h3><p>רמז אחד, 8 שניות: מאיזו יצירה זה? שיא: ${store.get('lightBest',0)}</p></button>
+  <button class="bigbtn" data-go="terms"><h3>מילון מושגים</h3><p>${TERMS.length} מושגים עם דוגמאות מהיצירות, לפי שירה, סיפור ומחזה.</p></button></div>`;
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
+}
+function tile(w){const p=prog(w.id);return `<button class="tile" style="--w:${w.color}" onclick="location.hash='${w.id}'"><span class="stat" title="קראתם / משחק / בוחן"><i class="dot ${p.read?'on':''}"></i><i class="dot ${p.game?'on':''}"></i><i class="dot ${p.quiz>=Math.ceil(w.quiz.length*0.7)?'on':''}"></i></span><div><div class="kind">${w.kind}</div><h3>${w.title}</h3><div class="by">${w.author.split('·')[0]}</div></div><span class="game">משחק: ${w.gameName}</span>${w.isNew?'<span class="new">חדש</span>':''}</button>`}
+
+function renderWork(w){
+  document.documentElement.style.setProperty('--w',w.color);
+  const t=tabState[w.id]||'read';
+  app.innerHTML=topbar()+`<header class="whead"><button class="back" onclick="location.hash=''">→ כל המשימות</button><h1>${w.title}</h1><div class="meta">${w.author} · ${w.era}</div><div class="tl"><b>ב-30 שניות</b>${w.tldr}</div></header>
+  <div class="tabs" role="tablist">${[['read',"תכל'ס"],['game','משחק: '+w.gameName],['quiz','בוחן · '+w.quiz.length+' שאלות'],['bagrut','שאלת בגרות']].map(([k,l])=>`<button class="tab" role="tab" aria-selected="${t===k}" data-t="${k}">${l}</button>`).join('')}</div><div id="pane" class="panel"></div>`;
+  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tabState[w.id]=b.dataset.t;renderWork(w)});
+  const pane=$('#pane');
+  if(t==='read'){pane.innerHTML=`<div class="card must"><h3>5 דברים שחייבים לזכור</h3><ol>${w.must.map(m=>`<li><span>${m}</span></li>`).join('')}</ol></div>`+w.sections.map(s=>`<div class="card ${s.cls||''}"><h3>${s.h}</h3>${s.html==='@POEM_YESHENA'?poemHTML()+'<p class="note">מילים עם קו מנוקד: מעבירים עליהן את העכבר או לוחצים כדי לראות פירוש.</p>':s.html}</div>`).join('')+`<p class="note">הסיכום מבוסס על חומרי הכיתה ועל היצירה. במקרה של סתירה, הטקסט עצמו והמורה קובעים.</p><div class="row-btns"><button class="btn" id="toGame">קראתי. למשחק ←</button></div>`;
+    $('#toGame').onclick=()=>{prog(w.id).read=true;save();tabState[w.id]='game';renderWork(w);window.scrollTo(0,0)};
+    pane.querySelectorAll('.gloss').forEach(g=>g.onclick=()=>toast(g.title));}
+  if(t==='game') GAMES[w.id](pane,w,()=>{if(!prog(w.id).game){prog(w.id).game=true;save();toast('+40 XP · המשחק הושלם')}});
+  if(t==='quiz') runQuiz(pane,w.quiz,w,(s)=>{if(s>prog(w.id).quiz){prog(w.id).quiz=s;save()}});
+  if(t==='bagrut'){const b=w.bagrut;pane.innerHTML=`<div class="card">${b.real?`<span class="chip real">שאלה מבחינת בגרות: ${b.real}</span>`:'<span class="chip">שאלה בסגנון בגרות (לא מתוך בחינה)</span>'}<p class="q" style="margin-top:8px">${b.q}</p><p class="muted">נסו לכתוב תשובה (או לפחות ראשי פרקים) לפני שאתם פותחים. מבנה מומלץ: טענה ← דוגמה מהיצירה ← אמצעי ← משמעות.</p><label for="draft-${w.id}" class="muted" style="font-size:14px">טיוטה (נשמרת רק במכשיר שלכם):</label><textarea id="draft-${w.id}" rows="5" style="width:100%;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink);padding:10px;font:inherit;font-size:16px"></textarea><div class="row-btns"><button class="btn" id="showAns">הראו את הנקודות לתשובה</button></div><div id="ans" hidden><h3 style="margin-top:14px">נקודות שצריכות להופיע</h3><ol>${b.pts.map(p=>`<li>${p}</li>`).join('')}</ol><p class="note">אלה נקודות לתשובה מלאה, לא מחוון רשמי של משרד החינוך. ייתכנו תשובות טובות נוספות.</p></div></div>`;
+    const ta=$('#draft-'+w.id);ta.value=store.get('draft-'+w.id,'');ta.oninput=()=>store.set('draft-'+w.id,ta.value);
+    $('#showAns').onclick=()=>{$('#ans').hidden=false};}
+}
+
+/* ---------- MCQ ---------- */
+function mcq(el,item,cb){
+  const opts=shuffle(item.a.map((t,i)=>({t,ok:i===(item.c||0)})));
+  el.innerHTML=`<div class="q">${item.q}</div><div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${o.t}</button>`).join('')}</div><div class="expl" hidden></div>`;
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const o=opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x,i)=>{x.disabled=true;if(opts[i].ok)x.classList.add('ok')});
+    if(!o.ok){b.classList.add('no');el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),500)}
+    const ex=el.querySelector('.expl');ex.hidden=false;ex.innerHTML=(o.ok?'<b class="g">נכון!</b> ':'<b class="r">לא בדיוק.</b> ')+(item.e||'');
+    cb&&cb(o.ok);
+  });
+}
+function runQuiz(pane,items,w,onEnd,opts={}){
+  let i=0,score=0;const list=opts.noShuffle?items:shuffle(items);const wrong=[];
+  const step=()=>{
+    if(i>=list.length){
+      const pct=score/list.length;
+      pane.innerHTML=`<div class="card" style="text-align:center"><div class="score">${score}/${list.length}</div><p class="q">${pct===1?'מושלם.':pct>=.7?'יפה מאוד. עוד סיבוב קטן וזה סגור.':'עוד לא. חזרו ל"תכל\'ס" ונסו שוב, השאלות מתערבבות.'}</p>${wrong.length?`<div style="text-align:right"><h3>שווה לחזור על:</h3><ul>${wrong.map(q=>`<li>${q.src?`<b>${q.src}:</b> `:''}${q.q}</li>`).join('')}</ul></div>`:''}<div class="row-btns" style="justify-content:center"><button class="btn" id="again">שוב</button>${w?'<button class="btn ghost" id="home">לכל המשימות</button>':''}</div></div>`;
+      onEnd&&onEnd(score);$('#again').onclick=()=>opts.again?opts.again():runQuiz(pane,items,w,onEnd,opts);if(w)$('#home').onclick=()=>location.hash='';return}
+    pane.innerHTML=`<div class="card"><div class="prog"><i style="width:${i/list.length*100}%"></i></div><div class="muted" style="font-size:14px;margin-bottom:6px">${opts.label?opts.label(list[i]):''}שאלה ${i+1} מתוך ${list.length} · ניקוד ${score}</div><div id="mq"></div><div class="row-btns"><button class="btn" id="nx" hidden>הבאה ←</button></div></div>`;
+    mcq($('#mq'),list[i],ok=>{if(ok)score++;else wrong.push(list[i]);$('#nx').hidden=false;$('#nx').focus()});
+    $('#nx').onclick=()=>{i++;step()};
+  };step();
+}
+/* ================= GAMES ================= */
+const GAMES={};
+function endCard(pane,title,body,onAgain){const d=document.createElement('div');d.className='card pop';d.style.textAlign='center';d.innerHTML=`<div class="score" style="font-size:52px">${title}</div><div>${body}</div><div class="row-btns" style="justify-content:center"><button class="btn" data-a>שחקו שוב</button><button class="btn ghost" data-q>לבוחן ←</button></div>`;pane.appendChild(d);d.querySelector('[data-a]').onclick=onAgain;d.querySelector('[data-q]').onclick=()=>{$('.tab[data-t="quiz"]').click();window.scrollTo(0,0)};d.scrollIntoView({behavior:'smooth',block:'center'})}
+function pairGame(pane,L,Rr,onDone,head=''){
+  const R=shuffle(Rr.map((t,k)=>({t,k})));let sel=null,got=0;
+  const box=document.createElement('div');box.className='card';box.innerHTML=head+`<div class="pairs">${L.map((l,k)=>`<button data-l="${k}">${l}</button><button data-r="${R[k].k}">${R[k].t}</button>`).join('')}</div>`;
+  pane.innerHTML='';pane.appendChild(box);
+  box.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;box.querySelectorAll('[data-l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.l});
+  box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(sel===null||b.classList.contains('done'))return;if(+b.dataset.r===sel){b.classList.add('done');box.querySelector(`[data-l="${sel}"]`).classList.replace('sel','done');sel=null;got++;if(got===L.length)onDone()}else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450)}});
+  return box;
+}
+
+GAMES.yeshena=(pane,w,done)=>{
+  const R=[
+  {hl:['יְשֵנָה בְחֵיק יַלְדוּת'],a:['מטאפורה כפולה','דימוי','צימוד','חרוז מבריח'],e:'הילדות = חיק אם, הנשמה = תינוק שמסרב להתעורר. אין "כ" או "כמו", לכן מטאפורה ולא דימוי.'},
+  {hl:['לְמָתַי תִּשְכְּבִי?'],a:['שאלה רטורית + שיבוץ ממשלי','האנשה בלבד','אקרוסטיכון','צימוד'],e:'"עד מתי עצל תשכב" (משלי ו, ט). השאלה לא מחכה לתשובה: היא נזיפה.'},
+  {hl:['נְעוּרִים כַּנְּעֹרֶת נִנְעֲרוּ'],a:['דימוי + צימוד','שיבוץ','שאלה רטורית','אנאפורה'],e:'כ׳ הדימוי, ושלוש מילים מהשורש נ.ע.ר במשמעויות שונות.'},
+  {hl:['מַלְאֲכֵי שֵיבָה'],a:['מטאפורה','דימוי','שיבוץ מירמיהו','אקרוסטיכון'],e:'השערות הלבנות הן "שליחים" של הזקנה שמבשרים שהמוות קרב.'},
+  {hl:['בּמוּסָר שִׁחֲרוּ'],a:['שיבוץ ממשלי (וצימוד עם "שחרות")','דימוי','האנשה של הזמן','אנאפורה'],e:'"ואוהבו שחרו מוסר" (משלי יג, כד). וגם צימוד: שַחֲרוּת / שִׁחֲרוּ.'},
+  {hl:['כַּצִפֳרִים','מֵרְסִיסֵי לַיְלָה יִתְנַעֲרוּ'],a:['דימוי ("רסיסי לילה" = מטאפורה לטל)','שיבוץ','שאלה רטורית','אקרוסטיכון'],e:'כמו ציפורים שמנערות טל בבוקר. כאן מתחיל דימוי הציפורים.'},
+  {hl:['דְּאִי כַדְרוֹר לִמְצוֹא דְרוֹר'],a:['דימוי + צימוד','אקרוסטיכון','שיבוץ','תקבולת ניגודית'],e:'דרור = ציפור, דרור = חופש.'},
+  {hl:['יָמִים כְּיַמִּים יִסְעֲרוּ'],a:['צימוד + דימוי','מטאפורה כפולה','שיבוץ','שאלה רטורית'],e:'יָמִים (זמן) כמו יַמִּים (ים): היומיום סוער כמו ים.'},
+  {hl:['אֶל טוּב יְיָ נָהֲרוּ'],a:['שיבוץ מירמיהו','דימוי','צימוד','אנאפורה'],e:'"ונהרו אל טוב ה׳" (ירמיהו לא, יא). הנשמות כמו להק: שיא דימוי הציפורים.'}];
+  let i=0,wake=0;
+  const faces=['ישנה עמוק','מתהפכת','פוקחת עין','מתיישבת','ערה!','עפה!'];
+  const draw=()=>{
+    if(i>=R.length) return acro();
+    const r=R[i];const pct=Math.round(wake/R.length*100);
+    pane.innerHTML=`<div class="card"><p class="muted">הנשמה ישנה. כל אמצעי אמנותי שתזהו הוא עוד צלצול של השעון המעורר. זהו את האמצעי בקטע המסומן.</p><div class="soul">${faces[Math.min(5,Math.floor(pct/20))]}</div><div class="meter" style="margin:10px 0"><i style="width:${pct}%"></i><span>ערוּת ${pct}%</span></div>${poemHTML(r.hl)}<div id="g" style="margin-top:12px"></div><div class="row-btns"><button class="btn" id="nx" hidden>צלצול הבא ←</button></div></div>`;
+    mcq($('#g'),{q:`מה האמצעי ב"${r.hl.join(' ... ')}"?`,a:r.a,e:r.e},ok=>{if(ok)wake++;$('#nx').hidden=false});
+    $('#nx').onclick=()=>{i++;draw()};
+  };
+  const acro=()=>{
+    const L=['י','ה','ו','ד','ה'];let on=[];
+    pane.innerHTML=`<div class="card"><h3 style="text-align:center">שלב אחרון: החתימה הסודית</h3><p class="muted" style="text-align:center">המשורר הסתיר את שמו בשיר. לחצו על האות הראשונה של כל בית, מלמעלה למטה.</p>${poemHTML()}<div class="acro" style="margin-top:12px">${L.map((l,k)=>`<button data-k="${k}" aria-label="אות ${k+1}">?</button>`).join('')}</div><p id="am" class="q" style="text-align:center;margin-top:10px"></p></div>`;
+    pane.querySelectorAll('.poem .first').forEach((s,k)=>{s.style.cursor='pointer';s.onclick=()=>{if(on.includes(k))return;if(k!==on.length){toast('לפי הסדר, מהבית הראשון');return}on.push(k);const b=pane.querySelectorAll('.acro button')[k];b.textContent=L[k];b.classList.add('on','pop');if(on.length===5){$('#am').innerHTML=`י-ה-ו-ד-ה! אקרוסטיכון, אופייני לשירת קודש. ניקוד: ${wake}/${R.length}`;done();endCard(pane,'הנשמה התעוררה','זיהיתם '+wake+' מתוך '+R.length+' אמצעים.',()=>GAMES.yeshena(pane,w,done))}}});
+    pane.querySelectorAll('.acro button').forEach(b=>b.onclick=()=>pane.querySelectorAll('.poem .first')[on.length]?.click());
+  };
+  draw();
+};
+
+GAMES.ithaca=(pane,w,done)=>{
+  const S=[
+  {n:'נמל היציאה',c:'מפה',q:{q:'מה זו איתקה במציאות?',a:['אי קטן בים היוני, ביתו של אודיסאוס','עיר במצרים שבה נולד קוואפיס','שם של אלה יוונית','ספינה של אודיסאוס'],e:'אי אמיתי. ממנו יצא אודיסאוס למלחמת טרויה ואליו שאף לשוב.'}},
+  {n:'בית 1',c:'אומץ',q:{q:'מתי ייתקל הנוסע בלסטריגונים ובקיקלופים?',a:['רק אם נפשו תעמיד אותם לפניו','בכל לילה בים','רק אם יגיע לאיתקה','אף פעם, הם לא קיימים במיתולוגיה'],e:'המפלצות הופכות לסמל: הפחדים שאנחנו יוצרים בעצמנו.'}},
+  {n:'בית 2',c:'פנינים ואלמוגים',q:{q:'בבית 2 מופיעים שני סוגי ידיעה. מהם?',a:['חוויה חושית-אישית מול חוכמה שלומדים "מאלה היודעים"','ידע מדעי מול ידע דתי','ידע של גברים מול ידע של נשים','ידע מספרים מול ידע מהטלוויזיה'],e:'נמלים, בשמים וענבר (חוויה) לצד ערי מצרים: "ללמד, ללמד מאלה היודעים".'}},
+  {n:'בית 3',c:'ענבר',q:{q:'איזה מתח יש בבית 3?',a:['בין "חשוב על איתקה, זה ייעודך" לבין "אל תחיש את מסעך"','בין ים ליבשה','בין אודיסאוס לפוסידון','בין עושר לעוני של המשורר'],e:'ניגוד: לזכור את המטרה ובכל זאת לא למהר. עדיף להגיע זקן ועשיר במה שרכשת.'}},
+  {n:'בית 4',c:'הבנה',q:{q:'"איתקה העניקה לך מסע יפה": איזה אמצעי?',a:['האנשה','צימוד','אקרוסטיכון','חרוז מבריח'],e:'איתקה כדמות נשית שנותנת מתנה. קשר לפנלופה ולבית.'}},
+  {n:'בית 5',c:'בשמים',q:{q:'למה "איתקות אלה" ברבים?',a:['לכל אדם יש איתקה משלו: מושג סמלי','כי יש כמה איים בשם הזה','כדי לחרוז עם "אלה"','כי המשורר טעה'],e:'איתקה עוברת ממקום ממשי למושג אישי.'}},
+  {n:'איתקה',c:'חוכמה',q:{q:'השיר אומר "כאשר תשוב" ולא "כאשר תגיע". מה זה מלמד?',a:['מבנה מעגלי/ספירלי: חוזרים לאותו מקום, אבל כאדם אחר','שאודיסאוס לא הגיע','שהמסע היה קצר','שאין חשיבות למילים'],e:'המסע הוא קודם כל תזוזה פנימית: יצאת, ושבת חכם ורב ניסיון.'}}];
+  let i=0,cargo=[];
+  const draw=()=>{
+    pane.innerHTML=`<div class="card"><p class="muted">אתם על הספינה. בכל עצירה עונים על שאלה ומעמיסים סחורה. טעות = סערה של פוסידון, אבל אפשר לנסות שוב (המפלצות רק בראש, זוכרים?).</p><div class="route">${S.map((s,k)=>`<div class="isle ${k<i?'done':''} ${k===i?'here':''}">${s.n}</div>`).join('')}</div><div class="muted" style="font-size:14px">המטען שלכם:</div><div class="cargo">${cargo.map(c=>`<span>${c}</span>`).join('')||'<span>ריק... בינתיים</span>'}</div><div id="g" style="margin-top:14px"></div><div class="row-btns"><button class="btn" id="nx" hidden>מפליגים ←</button><button class="btn ghost" id="rt" hidden>לנסות שוב</button></div></div>`;
+    mcq($('#g'),S[i].q,ok=>{if(ok){cargo.push(S[i].c);$('#nx').hidden=false;$('#nx').textContent=i===S.length-1?'יורדים לחוף ←':'מפליגים ←'}else{$('#rt').hidden=false;toast('סערה של פוסידון!')}});
+    $('#nx').onclick=()=>{i++;i>=S.length?arrive():draw()};$('#rt').onclick=draw;
+  };
+  const arrive=()=>{pane.innerHTML='';done();endCard(pane,'הגעתם לאיתקה',`<p>האי קטן ועני. אבל תסתכלו מה יש לכם בספינה:</p><div class="cargo" style="justify-content:center">${cargo.map(c=>`<span>${c}</span>`).join('')}</div><p class="q" style="margin-top:12px">"לא רימתה אותך איתקה": העושר הוא מה שאספתם בדרך.</p>`,()=>GAMES.ithaca(pane,w,done))};
+  draw();
+};
+
+GAMES.zemer=(pane,w,done)=>{
+  const Q=[w.quiz[0],w.quiz[1],w.quiz[2],w.quiz[3],w.quiz[4],{q:'"כחכות רחל לדודה" מבטא:',a:['נאמנות מוחלטת ותקווה, למרות קרבת המוות','ייאוש מוחלט','כעס על האהוב','שמחה על פגישה קרובה'],e:'היא מבטיחה לחכות עד יכבו חייה. (רבים רואים בזה גם ארמז לרחל ויעקב.)',c:0}];
+  let i=0,sig=0;
+  const bars=n=>`<div class="bars">${[1,2,3,4,5,6].map(k=>`<i style="height:${k*9}px" class="${k<=n?'on':''}"></i>`).join('')}</div>`;
+  const draw=()=>{
+    pane.innerHTML=`<div class="card"><p class="muted">הקול של רחל משודר אל "רחוקי שלי", אבל הקליטה חלשה. כל תשובה נכונה מוסיפה פס קליטה. ב-6 פסים הברכה מגיעה ליעדה.</p>${bars(sig)}<p style="text-align:center;font-weight:800">${sig<6?'...חח..."התשמע קולי"...חחח...':'קליטה מלאה'}</p><div id="g"></div><div class="row-btns"><button class="btn" id="nx" hidden>הבא ←</button></div></div>`;
+    mcq($('#g'),Q[i],ok=>{if(ok)sig++;$('#nx').hidden=false});
+    $('#nx').onclick=()=>{i++;i>=Q.length?pairs():draw()};
+  };
+  const pairs=()=>{
+    const P=[['נפגשות','נפרדות'],['לדק','לעד'],['קול קורא בעז','קול בוכה בדמי'],['בית א: אישי','בית ב: כללי']];
+    pairGame(pane,P.map(p=>p[0]),P.map(p=>p[1]),()=>{done();endCard(pane,'הברכה הגיעה',`<p>${sig}/6 פסי קליטה. והזוגות? דומים בצליל, הפוכים במשמעות. זו העוצמה של בית ב.</p>`,()=>GAMES.zemer(pane,w,done))},`${bars(sig)}<h3>כוונון אחרון: חברו כל צד לצד שמנוגד לו</h3><p class="muted">לחצו על מילה מימין ואז על בת הזוג שלה משמאל.</p>`);
+  };
+  draw();
+};
+
+GAMES.lehashir=(pane,w,done)=>{
+  const P=[['לא לומר את הכול','העץ: גזע ועלים גלויים, שורשים באפלה'],['לא לעבור כל הגבולות','אלוהים: שמש, ירח וכוכבים, ויקומים מעבר'],['לא לפרוש את האדם עד תום','האדם: המסקנה, בשורה אחת']];
+  let leaves=0;
+  const tree=n=>{const L=[[150,70],[110,95],[190,95],[130,55],[170,55],[90,120],[210,120],[150,40],[120,125],[180,125]];return `<svg class="tree" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="עץ"><rect x="0" y="190" width="300" height="110" fill="#1b1410"/><text x="150" y="285" text-anchor="middle" fill="#8a7a6a" font-size="14">שורשים באפלה (נשארים שם)</text><rect x="140" y="120" width="20" height="75" rx="6" fill="#7a5532"/>${L.slice(0,n).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="26" fill="${w.color}" opacity=".9"/>`).join('')}<path d="M150 195 C140 220 110 230 95 260 M150 195 C160 225 190 235 210 262 M150 195 L150 250" stroke="#2a211b" stroke-width="5" fill="none"/></svg>`};
+  const stage1=()=>{
+    const box=pairGame(pane,P.map(p=>p[0]),P.map(p=>p[1]),()=>setTimeout(stage2,500),`<p class="muted">כל בית בנוי אותו דבר: "לא" + שם פועל, ואחריו דוגמה. חברו כל ציווי לדוגמה שלו. כל התאמה מצמיחה עלים.</p><div id="tr">${tree(leaves)}</div>`);
+    box.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{const n=box.querySelectorAll('[data-r].done').length*2;if(n!==leaves){leaves=n;$('#tr').innerHTML=tree(leaves)}}));
+  };
+  const Q=[w.quiz[2],w.quiz[3],w.quiz[5]];let i=0;
+  const stage2=()=>{
+    if(i>=Q.length) return stage3();
+    pane.innerHTML=`<div class="card"><div id="tr">${tree(leaves)}</div><div id="g"></div><div class="row-btns"><button class="btn" id="nx" hidden>הבא ←</button></div></div>`;
+    mcq($('#g'),Q[i],ok=>{if(ok){leaves+=1;$('#tr').innerHTML=tree(leaves)}$('#nx').hidden=false});$('#nx').onclick=()=>{i++;stage2()};
+  };
+  const stage3=()=>{
+    pane.innerHTML=`<div class="card" style="text-align:center"><div>${tree(Math.max(leaves,10))}</div><p class="q">העץ שלכם מוכן. רוצים לראות מה יש בשורשים?</p><div class="row-btns" style="justify-content:center"><button class="btn" id="dig">כן, תחשפו הכול!</button></div><p id="tw" class="q" hidden style="margin-top:10px">לא. זה בדיוק מה שהשיר אומר: העץ משאיר את השורשים בחושך. לא כל דבר צריך להיחשף, גם לא במשחק.</p></div>`;
+    $('#dig').onclick=()=>{$('#tw').hidden=false;$('#dig').disabled=true;done();endCard(pane,'השארתם','הבנתם את המסר. עכשיו לבוחן.',()=>{leaves=0;i=0;GAMES.lehashir(pane,w,done)})};
+  };
+  stage1();
+};
+
+GAMES.adonit=(pane,w,done)=>{
+  const C=[
+  ['יוסף הרוכל',['העם היהודי בגולה: נודד, תמים, מנסה להשתלב','הציונות','הכנסייה'],'שם מקראי, נודד בין עיירות וכפרים.'],
+  ['הילני האדונית',['עולם הגויים (ובסיכום: גרמניה הנאצית)','ארץ ישראל','היהדות הדתית'],'יפה ומושכת, אבל לא אנושית.'],
+  ['הסכין שיוסף מוכר לה',['היהודים עצמם נותנים לגויים את כלי ההשמדה','סמל לאהבה ביניהם','סימן שיוסף צייד'],'וגם רמז מטרים: זו הסכין של ניסיון הרצח.'],
+  ['הסעודות שרק יוסף אוכל',['ההתרחקות מהיהדות, והגויה שמפטמת אותו לשחיטה','עושר וחיים טובים','טקס נישואין'],'הסעודה מקרבת וגם מרחיקה.'],
+  ['הכלבה בחלום',['הגויה עצמה (מוטיב החיה)','נאמנות','היהודי הנודד'],'מוטיב החיה: הנמכה מאדם לחיה.'],
+  ['קריאת שמע ליד פסל נוצרי',['שיבה לזהות היהודית = הדרך להינצל','סתם הרגל','פחד מהחושך'],'זה המפנה: "אבי שבשמים כמה נתרחקתי".'],
+  ['הדרך שאבדה בחושך',['היהודי שמאבד את דרכו ומתקרב לגויים','מסע לארץ ישראל','מזג אוויר רע'],'מוטיב הדרך: לאבד אותה או "למצוא אותה" ולשוב ליהדות.'],
+  ['"טען קופתו על כתפיו והלך לו"',['הלקח לא נלמד: הנדודים בגולה ממשיכים','יוסף עולה לארץ','סוף טוב'],'סיום מעגלי ופתוח.']];
+  let i=0,sc=0;
+  const draw=()=>{
+    if(i>=C.length) return hzr();
+    const [front,opts,why]=C[i];
+    pane.innerHTML=`<div class="card"><p class="muted">לכל פרט בסיפור יש "צד שני": המשמעות הלאומית. פענחו ${C.length} כרטיסים.</p><div class="prog"><i style="width:${i/C.length*100}%"></i></div><div class="sortcard" style="border-color:var(--w)"><span class="chip">מישור גלוי</span><div style="margin-top:8px">${front}</div></div><div id="g" style="margin-top:12px"></div><div class="row-btns"><button class="btn" id="nx" hidden>הכרטיס הבא ←</button></div></div>`;
+    mcq($('#g'),{q:'מה זה במישור הסמוי (הלאומי)?',a:opts,e:why},ok=>{if(ok)sc++;$('#nx').hidden=false});$('#nx').onclick=()=>{i++;draw()};
+  };
+  const hzr=()=>{
+    const M=[['רוכל "מחזר" בעיירות ובכפרים','מסחר: מחזר על הפתחים'],['יוסף מחניף ומדבר דברי אהבה','חיזור אחרי אישה'],['יוסף נמשך לעולם הזר ולאמונתו','חיזור אחרי אלוהים אחרים'],['קריאת שמע','חזרה בתשובה']];
+    pairGame(pane,M.map(m=>m[0]),M.map(m=>m[1]),()=>{done();endCard(pane,`פוענח ${sc}/${C.length}`,'<p>ח.ז.ר פותח וסוגר את הסיפור, ובכל פעם מקבל משמעות חדשה: לכן הוא מוטיב מארגן.</p>',()=>GAMES.adonit(pane,w,done))},`<h3>בונוס: השורש ח.ז.ר</h3><p class="muted">הלייטמוטיב של הסיפור. התאימו כל רגע בסיפור למשמעות של ח.ז.ר.</p>`);
+  };
+  draw();
+};
+GAMES.ivveret=(pane,w,done)=>{
+  const K=[['ממששת את זקנו בליל החופה','הוא איש זקן, לא בן 30'],['נסיעה ארוכה לבית החדש','יוצאים מתחום המושב'],['דפיקות רגליו והמטה','שוב: אדם זקן'],['שיעול כבד','הוא לא סוחר טבק'],['כלים ומנהגים בבית','דומים לאלה של הגויים'],['דפיקה בלילה, והבעל יוצא באדישות','מישהו "מגיע" אליו בלילה'],['הרוח נושבת חופשי','הבית בשטח פתוח, בלי שכנים'],['התנהגות הבעל במגפה','מגיב למוות כמו בעל מקצוע']];
+  let got=new Set();
+  const pos=shuffle([[4,3],[4,27],[4,51],[4,75],[52,11],[52,35],[52,59],[52,80]]);
+  pane.innerHTML=`<div class="card"><p class="muted">אתם חנה. אין ראייה. הזיזו את האור (עכבר או אצבע) ומצאו את 8 הרמזים שחנה אוספת דרך מגע, שמיעה ותחושה. לחצו על כל רמז כדי לאסוף.</p><div class="dark" id="dk">${K.map((k,n)=>`<button class="clue" data-n="${n}" style="right:${pos[n][0]}%;top:${pos[n][1]}%">${k[0]}</button>`).join('')}<div class="shade"></div><div class="hint" id="hn">נאספו 0/8</div></div></div>`;
+  const dk=$('#dk');
+  const mv=e=>{const r=dk.getBoundingClientRect();const p=e.touches?e.touches[0]:e;dk.style.setProperty('--x',(p.clientX-r.left)+'px');dk.style.setProperty('--y',(p.clientY-r.top)+'px')};
+  dk.addEventListener('pointermove',mv);dk.addEventListener('pointerdown',mv);dk.addEventListener('touchmove',e=>{mv(e)},{passive:true});
+  dk.querySelectorAll('.clue').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(got.has(n))return;got.add(n);b.classList.add('got');b.innerHTML=`${K[n][0]}<br><small style="font-weight:600">← ${K[n][1]}</small>`;$('#hn').textContent=`נאספו ${got.size}/8`;if(got.size===8)setTimeout(order,900)});
+  const order=()=>{
+    const sh=shuffle(K.map((k,n)=>({t:k[0],n})));let next=0,miss=0;
+    pane.innerHTML=`<div class="card"><h3>עכשיו בסדר הנכון</h3><p class="muted">באיזה סדר חנה מגלה את האמת? לחצו מהראשון לאחרון (לפי הסיכום מהכיתה).</p><div class="order">${sh.map(o=>`<button data-n="${o.n}"><span class="n"></span>${o.t}</button>`).join('')}</div></div>`;
+    pane.querySelectorAll('.order button').forEach(b=>b.onclick=()=>{if(b.classList.contains('placed'))return;if(+b.dataset.n===next){b.classList.add('placed');b.querySelector('.n').textContent=(next+1)+'.';next++;if(next===8)pointe(miss)}else{miss++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450)}});
+  };
+  const pointe=miss=>{const d=document.createElement('div');d.className='card pop';d.style.background='#07080C';d.style.color='#eee';d.innerHTML=`<p style="font-size:14px;color:#aaa">חנה יוצאת החוצה. ממששת. אבנים גדולות, אחת אחרי השנייה...</p><p class="q" style="color:#E8C547">מצבות. היא גרה בבית קברות, ובעלה ישראל הוא הקברן.</p><p>זו הפואנטה: גילוי מפתיע שנותן משמעות חדשה לכל הרמזים. פתרון לחידה, לא לבעיה.</p>`;pane.appendChild(d);done();endCard(pane,'האמת התגלתה',`טעויות בסידור: ${miss}`,()=>GAMES.ivveret(pane,w,done))};
+};
+
+GAMES.banana=(pane,w,done)=>{
+  const T=[
+  {n:'1. מוריאל ואמא',h:'אמא',m:[['l','אמא','דואגת: האם סימור התנהג מוזר בנסיעה? הפסיכיאטר אמר...'],['r','מוריאל','רגע, הלק עוד לא יבש'],['l','אמא','...ומה לבשו האנשים במלון?'],['r','מוריאל','אמא, אני בסדר. בפעם התשעים.']],a:'<b>אקספוזיציה</b>: מקום (מלון בפלורידה), זמן (אחרי המלחמה), הבעיה (מצבו הנפשי של סימור). שיחה קטועה, עיקר וטפל מעורבבים, קלישאות וחזרות.'},
+  {n:'2. סיביל ואמא',h:'אמא של סיביל',m:[['l','סיביל','ראית עוד גלאס? (see more glass)'],['r','אמא','רגע מותק, אני מדברת'],['sys','','האמא שקועה בשיחה עם מבוגרים אחרים']],a:'סיביל מנסה למשוך תשומת לב. גם האמא הזאת שייכת לחברה ששקועה בשטחיות.'},
+  {n:'3. סימור וסיביל',h:'סיביל',m:[['l','סימור','בגד ים כחול, הצבע שאני אוהב'],['r','סיביל','הוא צהוב!'],['l','סימור','שמעת על דגי הבננה? חיים מאוד טרגיים...'],['r','סיביל','ראיתי אחד!']],a:'<b>סוף סוף שיחה</b>, מחוץ למלון, בטבע. סימור "רואה" כחול איפה שיש צהוב. שלושה סיפורים קטנים: הילד והנמרים, הבולדוג, דגי הבננה. כשסיביל "רואה" דג בננה, סימור מבין שזה הוא.'},
+  {n:'4. המעלית',h:'אורחת במלון',m:[['l','סימור','למה את מסתכלת על הרגליים שלי?'],['l','סימור','יש לי רגליים נורמליות לחלוטין'],['sys','','האישה יוצאת מהמעלית בבהלה']],a:'רגליים = יציבות, עמידה על הקרקע: סימור מנסה להגיד "אני נורמלי". נחשף צד אפל ומעורער.'},
+  {n:'5. השיחה שלא הייתה',h:'מוריאל',m:[['sys','','מוריאל ישנה'],['sys','','ההודעה לא נשלחה']],a:'אין שיחה בכלל: הקצה של חוסר התקשורת. אולי זה <b>הצליל של מחיאת כף אחת</b> מהמוטו.'}];
+  let cur=0,seen=new Set([0]);
+  const chats=()=>{
+    const t=T[cur];
+    pane.innerHTML=`<div class="card"><p class="muted">הסיפור בנוי מ-5 שיחות. עברו על כל הצ׳אטים (זה ניסוח שלנו לתוכן השיחות, לא ציטוט מהסיפור) ותקראו את הניתוח מתחת.</p><div class="threads">${T.map((x,k)=>`<button class="${k===cur?'on':''}" data-k="${k}">${x.n}${seen.has(k)?' ✓':''}</button>`).join('')}</div><div class="phone"><div class="ph"><span>${t.h}</span><span class="muted" style="font-size:13px">${t.n}</span></div>${t.m.map(([s,who,txt])=>s==='sys'?`<div class="sys">${txt}</div>`:`<div class="bub ${s}"><small>${who}</small>${txt}</div>`).join('')}</div><div class="expl" style="margin-top:12px">${t.a}</div><div class="row-btns"><button class="btn" id="go" ${seen.size<5?'hidden':''}>לשלב הבא: צהוב או כחול ←</button></div></div>`;
+    pane.querySelectorAll('.threads button').forEach(b=>b.onclick=()=>{cur=+b.dataset.k;seen.add(cur);chats()});
+    $('#go').onclick=sort;
+  };
+  const sort=()=>{
+    const I=shuffle([['שמש פלורידה','y'],['המלון ואורחיו','y'],['מוריאל','y'],['שמן השיזוף','y'],['בגד הים של סיביל (באמת)','y'],['דגי הבננה','y'],['חול הים','y'],['הים','b'],['חדר האוקיאנוס והפסנתר','b'],['סימור בחלוק, מתחבא מהשמש','b'],['שרון ליפשיץ','b'],['ספרי השירה','b'],['תום הילדות','b']]);
+    let k=0,sc=0;
+    const one=()=>{
+      if(k>=I.length){done();return endCard(pane,`${sc}/${I.length}`,'<p>צהוב = העולם החיצוני, החומרני. כחול = העולם הפנימי של סימור. ההתבגרות היא מעבר מכחול לצהוב, וסימור לא מוכן לעבור.</p>',()=>GAMES.banana(pane,w,done))}
+      pane.innerHTML=`<div class="card"><p class="muted">לאיזה עולם זה שייך?</p><div class="prog"><i style="width:${k/I.length*100}%"></i></div><div class="sortcard" id="sc">${I[k][0]}</div><div class="row-btns" style="justify-content:center"><button class="btn ybtn" data-v="y">העולם הצהוב</button><button class="btn bbtn" data-v="b">העולם הכחול</button></div><p id="fb" class="expl" hidden></p></div>`;
+      pane.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===I[k][1];if(ok)sc++;pane.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);const fb=$('#fb');fb.hidden=false;fb.innerHTML=ok?'<b class="g">נכון</b>':`<b class="r">לא.</b> זה שייך לעולם ה${I[k][1]==='y'?'צהוב':'כחול'}.`;$('#sc').classList.add(ok?'pop':'shake');setTimeout(()=>{k++;one()},ok?650:1300)});
+    };one();
+  };
+  chats();
+};
+
+GAMES.christmas=(pane,w,done)=>{
+  const Q=[w.quiz[0],w.quiz[1],{q:'מה מייצג האב?',a:['עולם חומרני ונהנתני, ניסיון לקנות אהבה בכסף','עולם של אמונה ותום','את הצבא','את מיס סוק'],e:'מסיבות, נשים, מתנות. אבל בסוף הוא מתחנן לשמוע "אני אוהב אותך".',c:0},w.quiz[2],{q:'למה באדי לא נהנה בניו אורלינס?',a:['נעליים צמודות, אוכל זר, אין שלג, ועולם שמרגיש לא שלו','כי ירד גשם כל הזמן','כי חלה','כי האב לא היה בבית'],e:'מוטיב הנעליים: בבית הוא חופשי, בעיר הוא לחוץ.',c:0},w.quiz[3],w.quiz[4],w.quiz[5]];
+  let opened=new Set(),sc=0;
+  const board=()=>{
+    pane.innerHTML=`<div class="card"><p class="muted">8 מתנות מתחת לעץ. כל אחת נפתחת בתשובה. המתנה האחרונה היא ההפתעה של הסיפור.</p><div class="gifts">${Q.map((q,k)=>`<button class="gift ${opened.has(k)?'open':''}" data-k="${k}" ${opened.has(k)?'disabled':''}><span>${opened.has(k)?'✓':k+1}</span></button>`).join('')}</div></div>`;
+    pane.querySelectorAll('.gift').forEach(b=>b.onclick=()=>openG(+b.dataset.k));
+  };
+  const openG=k=>{
+    pane.innerHTML=`<div class="card"><span class="chip">מתנה ${k+1}</span><div id="g" style="margin-top:8px"></div><div class="row-btns"><button class="btn" id="bk" hidden>חזרה לעץ ←</button></div></div>`;
+    mcq($('#g'),Q[k],ok=>{if(ok)sc++;opened.add(k);$('#bk').hidden=false});
+    $('#bk').onclick=()=>{opened.size===Q.length?finale():board()};
+  };
+  const finale=()=>{pane.innerHTML=`<div class="card" style="text-align:center"><p class="muted">40 שנה אחר כך. בכספת של האב שנפטר נמצאה:</p><div class="postcard">אבא,<br>אני אוהב אותך.<br><span style="font-size:15px">באדי</span></div><p class="muted" style="font-size:13px">(ניסוח שלנו לתוכן הגלויה)</p><p class="q">המתנה שהאב רצה יותר מכל: לא אווירון, אלא הצהרת אהבה.</p></div>`;done();endCard(pane,`${sc}/${Q.length}`,'פתחתם את כל המתנות.',()=>GAMES.christmas(pane,w,done))};
+  board();
+};
+
+/* אנטיגונה: חוק מול חוק */
+GAMES.antigone=(pane,w,done)=>{
+  const I=shuffle([['קבורת פוליניקס','g'],['"לא לשנאה נוצרתי אלא לאהבה"','g'],['נאמנות למשפחה ולמתים','g'],['טירסיאס והקורבנות שנדחו','g'],['"מתים מתחת לאדמה"','g'],['ביטחון העיר מעל הכול','k'],['ציות לשליט בדברים קטנים וגדולים','k'],['"העיר שייכת למלך"','k'],['בוגד לא יקבל כבוד','k'],['"אין רעה גדולה מאנרכיה"','k']]);
+  let k=0,sc=0;
+  const sort=()=>{
+    if(k>=I.length) return scenes();
+    pane.innerHTML=`<div class="card"><p class="muted">שלב 1 מתוך 3. כל המחזה הוא התנגשות בין שני חוקים. לאיזה צד שייך כל ערך או משפט?</p><div class="prog"><i style="width:${k/I.length*100}%"></i></div><div class="sortcard" id="sc">${I[k][0]}</div><div class="row-btns" style="justify-content:center"><button class="btn gbtn" data-v="g">חוק האלים (אנטיגונה)</button><button class="btn kbtn" data-v="k">חוק המלך (קריאון)</button></div><p id="fb" class="expl" hidden></p></div>`;
+    pane.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===I[k][1];if(ok)sc++;pane.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);const fb=$('#fb');fb.hidden=false;fb.innerHTML=ok?'<b class="g">נכון</b>':`<b class="r">לא.</b> זה בצד של ${I[k][1]==='g'?'חוק האלים':'חוק המלך'}.`;$('#sc').classList.add(ok?'pop':'shake');setTimeout(()=>{k++;sort()},ok?650:1300)});
+  };
+  const S=[
+  {n:'מערכה 1: הזקיף',q:{q:'איך קריאון מגיב כשהזקיף מודיע שמישהו קבר את המת?',a:['חושד שהזקיף קיבל שוחד ומאיים עליו במוות','מודה לו ומשחרר אותו','מבקש עצת המקהלה','הולך לבדוק בעצמו בשקט'],e:'החשדנות והזעם מופיעים כבר כאן, מיד אחרי נאום ההכתרה.',c:0}},
+  {n:'מערכה 2: אנטיגונה',q:{q:'על מה אנטיגונה מבססת את מעשה הקבורה מול קריאון?',a:['צו של אדם לא יכול לגבור על החוקים הנצחיים של האלים','שהיא לא ידעה על הצו','שאיסמנה ביקשה ממנה','שהעם ציווה עליה'],e:'היא לא מכחישה ולא מבקשת רחמים: עמידה גאה, וגם היבריס.',c:0}},
+  {n:'מערכה 3: היימון',q:{q:'מה היימון אומר לאביו שהעם חושב?',a:['שאנטיגונה עשתה מעשה ראוי לכבוד, אבל מפחדים לומר זאת','שהעם תומך לגמרי בצו','שהעם לא יודע מה קרה','שהעם רוצה מלך חדש'],e:'וקריאון עונה שהעיר שייכת למלך. ההיבריס גדל.',c:0}},
+  {n:'מערכה 5: טירסיאס',q:{q:'למה קריאון בסוף משנה את דעתו?',a:['טירסיאס מנבא שבן מבשרו ימות, והמקהלה מייעצת לו לפעול מהר','כי אנטיגונה מבקשת סליחה','כי איסמנה משכנעת אותו','כי העם מורד'],e:'רק פחד מאסון אישי שובר אותו. וגם אז הוא מאחר.',c:0}}];
+  let s=0,hyb=0;
+  const scenes=()=>{
+    if(s>=S.length) return chain();
+    const pct=Math.round(hyb/S.length*100);
+    pane.innerHTML=`<div class="card"><p class="muted">שלב 2 מתוך 3. ארבעה עימותים של קריאון. כל תשובה נכונה ממלאת את מד ההיבריס: עד כמה הוא מתבצר.</p><div class="route">${S.map((x,j)=>`<div class="isle ${j<s?'done':''} ${j===s?'here':''}">${x.n.split(':')[0]}</div>`).join('')}</div><div class="meter" style="margin:10px 0"><i style="width:${pct}%"></i><span>היבריס ${pct}%</span></div><span class="chip">${S[s].n}</span><div id="g" style="margin-top:10px"></div><div class="row-btns"><button class="btn" id="nx" hidden>לעימות הבא ←</button></div></div>`;
+    mcq($('#g'),S[s].q,ok=>{if(ok)hyb++;$('#nx').hidden=false;$('#nx').textContent=s===S.length-1?'לשלב האחרון ←':'לעימות הבא ←'});
+    $('#nx').onclick=()=>{s++;scenes()};
+  };
+  const E=['קריאון מוציא צו: אסור לקבור את פוליניקס','אנטיגונה מפזרת עפר על גופת אחיה','אנטיגונה נתפסת ונידונה למוות','היימון מתעמת עם אביו ויוצא בזעם','טירסיאס מנבא אסון על בית קריאון','קריאון קובר את פוליניקס ורק אז הולך למערה','אנטיגונה נמצאת תלויה, והיימון מתאבד לידה','אורידיקה שומעת על מות בנה ומתאבדת'];
+  const chain=()=>{
+    const sh=shuffle(E.map((t,n)=>({t,n})));let next=0,miss=0;
+    pane.innerHTML=`<div class="card"><p class="muted">שלב 3 מתוך 3. שרשרת האסונות: סדרו את האירועים מהראשון לאחרון.</p><div class="order">${sh.map(o=>`<button data-n="${o.n}"><span class="n"></span>${o.t}</button>`).join('')}</div></div>`;
+    pane.querySelectorAll('.order button').forEach(b=>b.onclick=()=>{if(b.classList.contains('placed'))return;if(+b.dataset.n===next){b.classList.add('placed');b.querySelector('.n').textContent=(next+1)+'.';next++;if(next===E.length){done();endCard(pane,'השרשרת הושלמה',`<p>מיון החוקים: ${sc}/${I.length} · עימותים: ${hyb}/${S.length} · טעויות בסידור: ${miss}</p><p class="q">כל חוליה נובעת מהקודמת. זו הטרגדיה: מעשה מביש, סבל, ידיעה, ורק אז אישור מחדש של הערכים.</p>`,()=>GAMES.antigone(pane,w,done))}}else{miss++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450)}});
+  };
+  sort();
+};
+/* ================= EXAM / LIGHTNING / TERMS / ABOUT ================= */
+function head(title,meta,color){document.documentElement.style.setProperty('--w',color||'#2B2D42');return topbar()+`<header class="whead"><button class="back" onclick="location.hash=''">→ כל המשימות</button><h1>${title}</h1><div class="meta">${meta}</div></header>`}
+function renderExam(){
+  const pool=[];W.forEach(w=>w.quiz.forEach(q=>pool.push({...q,src:w.title})));
+  /* לפחות שאלה אחת מכל יצירה, והשאר אקראי */
+  const pick=[];W.forEach(w=>{const c=shuffle(pool.filter(q=>q.src===w.title))[0];pick.push(c)});
+  shuffle(pool.filter(q=>!pick.includes(q))).slice(0,15-pick.length).forEach(q=>pick.push(q));
+  app.innerHTML=head('מבחן ניסיון',`15 שאלות: לפחות אחת מכל אחת מ-${N} היצירות, והשאר אקראיות. כל כניסה = שאלות אחרות.`)+`<div id="pane" class="panel" style="margin-top:14px"></div>`;
+  runQuiz($('#pane'),shuffle(pick),null,s=>{if(s>store.get('examBest',0))store.set('examBest',s)},{noShuffle:true,label:q=>`<span class="chip">${q.src}</span> `,again:renderExam});
+}
+let lightTimer=null;
+function renderLightning(){
+  clearInterval(lightTimer);
+  const list=shuffle(LIGHT).slice(0,12);let i=0,sc=0;
+  app.innerHTML=head('סבב בזק','רמז אחד. 8 שניות. מאיזו יצירה זה?','#C2372F')+`<div id="pane" class="panel" style="margin-top:14px"></div>`;
+  const pane=$('#pane');
+  const step=()=>{
+    clearInterval(lightTimer);
+    if(i>=list.length){if(sc>store.get('lightBest',0))store.set('lightBest',sc);pane.innerHTML=`<div class="card" style="text-align:center"><div class="score">${sc}/${list.length}</div><div class="row-btns" style="justify-content:center"><button class="btn" id="la">שוב</button><button class="btn ghost" id="lh">לכל המשימות</button></div></div>`;$('#la').onclick=renderLightning;$('#lh').onclick=()=>location.hash='';return}
+    let t=8;const [clue,ans]=list[i];
+    pane.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="muted">${i+1}/${list.length} · ניקוד ${sc}</span><span class="timer" id="tm">8</span></div><div class="sortcard" style="margin:10px 0">${clue}</div><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${W.map(w=>`<button class="opt" data-id="${w.id}">${w.title}</button>`).join('')}</div><div class="expl" id="fb" hidden></div></div>`;
+    const finish=id=>{clearInterval(lightTimer);pane.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.id===ans)b.classList.add('ok');else if(b.dataset.id===id)b.classList.add('no')});const ok=id===ans;if(ok)sc++;const fb=$('#fb');fb.hidden=false;fb.innerHTML=ok?'<b class="g">בול!</b>':`<b class="r">${id?'לא.':'נגמר הזמן.'}</b> התשובה: ${byId(ans).title}`;setTimeout(()=>{if(location.hash!=='#lightning')return;i++;step()},ok?800:1600)};
+    pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>finish(b.dataset.id));
+    lightTimer=setInterval(()=>{t--;const el=$('#tm');if(!el){clearInterval(lightTimer);return}el.textContent=t;if(t<=0)finish(null)},1000);
+  };
+  step();
+}
+window.addEventListener('hashchange',()=>{if(location.hash!=='#lightning')clearInterval(lightTimer)});
+function renderTerms(){
+  const cats=['הכול','שירה','סיפור','מחזה'];let cat='הכול',all=false;
+  const draw=()=>{
+    const list=TERMS.map((t,k)=>[...t,k]).filter(t=>cat==='הכול'||t[2]===cat);
+    app.innerHTML=head('מילון מושגים','לחצו על כרטיס כדי להפוך אותו. נסו להגדיר לפני שאתם מסתכלים.')+`<div class="filter">${cats.map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('')}</div><div class="row-btns"><button class="btn ghost" id="all">${all?'הסתירו את כולם':'הפכו את כולם'}</button></div><div class="grid" style="margin-top:12px">${list.map(([t,d,c,k])=>`<button class="fc" data-k="${k}" data-s="${all?1:0}"><div class="t">${t}</div><div class="d ${all?'':'muted'}">${all?d:'לחצו כדי לראות הגדרה ודוגמה'}</div><div class="w muted">${c}</div></button>`).join('')}</div>`;
+    const flip=(b,show)=>{const k=+b.dataset.k;b.querySelector('.d').className='d'+(show?'':' muted');b.querySelector('.d').textContent=show?TERMS[k][1]:'לחצו כדי לראות הגדרה ודוגמה';b.dataset.s=show?1:0};
+    app.querySelectorAll('.fc').forEach(b=>b.onclick=()=>flip(b,b.dataset.s!=='1'));
+    app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;draw()});
+    $('#all').onclick=()=>{all=!all;draw()};
+  };
+  draw();
+}
+function renderAbout(){
+  const fixes=[
+  ['איתקה','שנת הלידה של קוואפיס היא 1863 (במצגת מופיע 1886).'],
+  ['איתקה','"ללמד, ללמד" הוא חזרה בתוך שורה, לא אנאפורה.'],
+  ['זמר נוגה','הארמז לרחל ויעקב מסומן כתוספת שלא הופיעה במצגת.'],
+  ['אנטיגונה','פוליניקס הוא האחיין של קריאון (לא בנו). היימון הוא בנו.'],
+  ['אנטיגונה','המחזה הוצג בסביבות 442 לפנה"ס.'],
+  ['כל היצירות','הוסר קישור לסרטון חיצוני שלא ניתן היה לאמת את מקורו.']];
+  app.innerHTML=head('על האתר','מה יש כאן, על מה זה מבוסס, ומה כדאי לבדוק בעצמכם.')+`<div class="panel" style="margin-top:14px">
+  <div class="card"><h3>מה זה</h3><p>אתר תרגול לא רשמי לבגרות בספרות, שנבנה על בסיס חומרי הכיתה (מצגות וסיכומי שיעורים) ועל היצירות עצמן. הוא לא קשור למשרד החינוך ואינו מחליף את קריאת היצירה המלאה.</p></div>
+  <div class="card"><h3>מה אפשר לסמוך עליו, ומה לא</h3><ul>
+  <li><b>עובדות</b> (שמות, תאריכים, עלילה, קשרים בין דמויות): נבדקו מול היצירות ומול חומרי הכיתה. כשיש סתירה, היא מסומנת במסגרת צהובה.</li>
+  <li><b>פרשנות</b> (מה מסמל משהו, מה המסר): כאן מוצגת הקריאה שנלמדה בכיתה. בבגרות מתקבלות גם פרשנויות אחרות, אם מנמקים אותן מהטקסט.</li>
+  <li><b>שאלות בגרות:</b> שאלה שלקוחה מבחינה אמיתית מסומנת בירוק, עם המועד ומספר השאלון. השאר מסומנות "בסגנון בגרות".</li>
+  <li><b>נקודות לתשובה</b> הן מה שתשובה מלאה צריכה לכלול, ולא מחוון רשמי.</li>
+  <li><b>ציטוטים</b> מהיצירות קצרים ומובאים לצורך לימוד. בצ׳אטים של "יום נפלא לדגי הבננה" ובגלויה של "חג מולד אחד" הניסוח שלנו, ולא ציטוט.</li></ul></div>
+  <div class="card"><h3>תיקונים שנעשו</h3><div class="tablewrap"><table><tr><th>יצירה</th><th>התיקון</th></tr>${fixes.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join('')}</table></div></div>
+  <div class="card"><h3>מצאתם טעות?</h3><p>כתבו למורה או למי ששיתף איתכם את האתר, וציינו את היצירה ואת המשפט. עדיף לבדוק מול הטקסט לפני הבגרות מאשר לשנן טעות.</p></div>
+  <div class="card"><h3>פרטיות</h3><p>השם הפרטי ושם המשפחה שכתבתם בכניסה נשלחים ליוצר האתר, יחד עם זמן הכניסה, כדי שיידע מי השתמש בו. ההתקדמות, הנקודות והטיוטות נשמרות רק בדפדפן שלכם, ואף אחד אחר לא רואה אותן.</p></div>
+  <div class="card"><h3>מה יש באתר</h3><p>${N} יצירות, ${W.reduce((s,w)=>s+w.quiz.length,0)} שאלות בוחן עם הסבר, ${N} משחקים, ${TERMS.length} מושגים, ו-${LIGHT.length} רמזים בסבב הבזק. עדכון אחרון: דצמבר 2026.</p></div></div>`;
+}
+
+/* ================= NAME GATE ================= */
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScrLWuwZD49tkFY3ulAqJb81vKsnZUJ6IATec70DRWA-HIEfQ/formResponse';
+function logVisit(u){
+  try{if(sessionStorage.getItem('sifrut8:logged'))return;sessionStorage.setItem('sifrut8:logged','1')}catch(e){}
+  const b=new URLSearchParams({'entry.421275904':u.first,'entry.291209170':u.last});
+  fetch(FORM,{method:'POST',mode:'no-cors',body:b}).catch(()=>{});
+}
+function askName(){
+  const g=$('#gate'),f=$('#gf');g.hidden=false;const u=store.get('user',null);
+  if(u){$('#gfn').value=u.first;$('#gln').value=u.last}
+  setTimeout(()=>$('#gfn').focus(),50);
+  f.onsubmit=e=>{e.preventDefault();
+    const first=$('#gfn').value.trim(),last=$('#gln').value.trim();
+    if(first.length<2||last.length<2){$('#gerr').textContent='צריך למלא שם פרטי ושם משפחה.';return}
+    const nu={first,last};store.set('user',nu);
+    try{sessionStorage.removeItem('sifrut8:logged')}catch(e){}
+    logVisit(nu);g.hidden=true;route();};
+}
+const USER=()=>store.get('user',null);
+const _top=topbar;
+topbar=function(){const u=USER();return _top()+(u?`<p class="hi">שלום ${esc(u.first)} · <button type="button" onclick="window.__askName()">לא אתם? החליפו שם</button></p>`:'')};
+window.__askName=askName;
+if(USER()){logVisit(USER());route()}else{route();askName()}
+}
+</script>
+</body>
+</html>
